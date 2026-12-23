@@ -327,12 +327,10 @@ jobs:
       - name: Consolidate Reports & Generate Colored Master Workbooks
         run: |
           mkdir -p backend/target/surefire-reports testing/reports
-          cp -r backend-unit-report/* backend/target/surefire-reports/ || true
-          cp frontend-uiux-report/test-results.json frontend/test-results.json || true
-          cp appium-mobile-report/test-results.json mobile/test-results.json || true
-          cp selenium-e2e-report/*.csv testing/reports/ || true
-          cp load-performance-report/*.csv testing/reports/ || true
-          cp appium-mobile-report/*.csv testing/reports/ || true
+          find backend-unit-report -type f -name "*.xml" -exec cp {} backend/target/surefire-reports/ \; || true
+          find frontend-uiux-report -type f -name "test-results.json" -exec cp {} frontend/test-results.json \; || true
+          find appium-mobile-report -type f -name "test-results.json" -exec cp {} mobile/test-results.json \; || true
+          find selenium-e2e-report load-performance-report appium-mobile-report -type f -name "*.csv" -exec cp {} testing/reports/ \; || true
           rm -rf backend-unit-report frontend-uiux-report appium-mobile-report selenium-e2e-report load-performance-report
 
           python testing/scripts/run_unit_and_export_csv.py
