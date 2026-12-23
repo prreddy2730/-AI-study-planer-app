@@ -65,7 +65,7 @@ class TimetableFutureSlotLockTest {
         timetable = Timetable.builder()
                 .id(UUID.randomUUID())
                 .student(student)
-                .weekStartDate(LocalDate.now())
+                .weekStartDate(StudyActivity.today())
                 .isActive(true)
                 .build();
 
@@ -84,7 +84,7 @@ class TimetableFutureSlotLockTest {
                 .id(slotId)
                 .timetable(timetable)
                 .subject(subject)
-                .slotDate(LocalDate.now())
+                .slotDate(StudyActivity.today())
                 .dayOfWeek(0)
                 .startTime(LocalTime.of(17, 0))
                 .endTime(LocalTime.of(18, 0))
@@ -107,7 +107,7 @@ class TimetableFutureSlotLockTest {
     @DisplayName("Attempting to complete a future study slot is REJECTED with IllegalArgumentException and does not alter streak")
     void completeFutureSlot_rejected() {
         UUID slotId = UUID.randomUUID();
-        LocalDate tomorrow = LocalDate.now().plusDays(1);
+        LocalDate tomorrow = StudyActivity.today().plusDays(1);
         TimetableSlot futureSlot = TimetableSlot.builder()
                 .id(slotId)
                 .timetable(timetable)
@@ -136,7 +136,7 @@ class TimetableFutureSlotLockTest {
     @DisplayName("Past missed session can still be completed and triggers streak/activity update")
     void completePastSlot_success() {
         UUID slotId = UUID.randomUUID();
-        LocalDate yesterday = LocalDate.now().minusDays(1);
+        LocalDate yesterday = StudyActivity.today().minusDays(1);
         TimetableSlot pastSlot = TimetableSlot.builder()
                 .id(slotId)
                 .timetable(timetable)

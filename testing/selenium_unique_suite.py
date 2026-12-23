@@ -717,12 +717,14 @@ def verify_preview_slot_selection(d: webdriver.Chrome, ensure_home) -> str:
     ensure_home(d)
     preview = wait_el(d, By.ID, "preview")
     js_click(d, preview.find_elements(By.CSS_SELECTOR, 'input[name="duration"]')[4])  # 2h (3 slots)
-    time.sleep(0.05)
-    btns = preview.find_elements(By.CSS_SELECTOR, 'button[aria-label^="Slot "]')
+    WebDriverWait(d, 3).until(
+        lambda drv: len(wait_el(drv, By.ID, "preview").find_elements(By.CSS_SELECTOR, 'button[aria-label^="Slot "]')) >= 2
+    )
+    btns = wait_el(d, By.ID, "preview").find_elements(By.CSS_SELECTOR, 'button[aria-label^="Slot "]')
     assert len(btns) >= 2, f"Expected >=2 slots in 2h mode, got {len(btns)}"
     for i, b in enumerate(btns):
         js_click(d, b)
-        assert b.get_attribute("aria-pressed") == "true", f"Slot {i+1} did not activate aria-pressed=true"
+        WebDriverWait(d, 2).until(lambda _drv, btn=b: btn.get_attribute("aria-pressed") == "true")
     return f"Verified {len(btns)} interactive slots"
 
 
@@ -743,12 +745,10 @@ def verify_preview_reset(d: webdriver.Chrome, ensure_home) -> str:
     ensure_home(d)
     preview = wait_el(d, By.ID, "preview")
     js_click(d, preview.find_elements(By.CSS_SELECTOR, 'input[name="subject"]')[2])  # Database Systems
-    time.sleep(0.05)
-    assert "Exam in 9 days" in preview.text
-    reset_btn = preview.find_element(By.XPATH, ".//button[contains(., 'Reset example')]")
+    WebDriverWait(d, 3).until(lambda drv: "Exam in 9 days" in wait_el(drv, By.ID, "preview").text)
+    reset_btn = wait_el(d, By.ID, "preview").find_element(By.XPATH, ".//button[contains(., 'Reset example')]")
     js_click(d, reset_btn)
-    time.sleep(0.05)
-    assert "Exam in 14 days" in preview.text
+    WebDriverWait(d, 3).until(lambda drv: "Exam in 14 days" in wait_el(drv, By.ID, "preview").text)
     return "Reset restored default Computer Networks preview"
 
 

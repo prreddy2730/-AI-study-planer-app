@@ -18,6 +18,7 @@ const PROTECTED_PATHS = [
   '/focus',
   '/mock-exams',
   '/recommendations',
+  '/analytics',
 ];
 
 // Routes only accessible when NOT authenticated

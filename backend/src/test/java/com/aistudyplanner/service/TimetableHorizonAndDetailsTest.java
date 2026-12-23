@@ -151,7 +151,7 @@ public class TimetableHorizonAndDetailsTest {
     @Test
     @DisplayName("Requirement I, J & K: Slot details are resolved from uploaded material topics & chapters")
     void slotDetails_resolvedFromUploadedMaterial() {
-        LocalDate date = LocalDate.now();
+        LocalDate date = StudyActivity.today();
         UUID subjectId = UUID.randomUUID();
         Subject subject = Subject.builder().id(subjectId).student(student)
                 .subjectName("Discrete Maths").difficultyLevel(3).build();
@@ -203,8 +203,8 @@ public class TimetableHorizonAndDetailsTest {
     @Test
     @DisplayName("Requirement L, M, N & O: Historical missed session is marked missed; catch-up session has isCatchUp flag")
     void missedAndCatchUpSession_statesArePreserved() {
-        LocalDate yesterday = LocalDate.now().minusDays(1);
-        LocalDate today = LocalDate.now();
+        LocalDate yesterday = StudyActivity.today().minusDays(1);
+        LocalDate today = StudyActivity.today();
         UUID subjectId = UUID.randomUUID();
         Subject subject = Subject.builder().id(subjectId).student(student)
                 .subjectName("Discrete Maths").difficultyLevel(3).build();
