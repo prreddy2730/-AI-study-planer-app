@@ -41,10 +41,14 @@ def create_driver() -> webdriver.Chrome:
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
     opts.add_argument("--disable-gpu")
+    opts.add_argument("--remote-allow-origins=*")
     opts.add_argument("--window-size=1440,900")
     opts.set_capability("goog:loggingPrefs", {"browser": "SEVERE"})
-    service = Service(ChromeDriverManager().install())
-    driver = webdriver.Chrome(service=service, options=opts)
+    try:
+        driver = webdriver.Chrome(options=opts)
+    except Exception:
+        service = Service(ChromeDriverManager().install())
+        driver = webdriver.Chrome(service=service, options=opts)
     driver.set_page_load_timeout(20)
     driver.implicitly_wait(0)
     return driver

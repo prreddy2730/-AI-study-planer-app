@@ -1,4 +1,4 @@
-name: AI Study Planner - Full Test Suite CI
+name: Continuous Integration & Automated Test Pipeline
 
 on:
   push:
@@ -13,143 +13,16 @@ concurrency:
 
 jobs:
   # =========================================================================
-  # 1. Backend Unit & Integration Tests (Spring Boot / JUnit 5 / MockMvc)
+  # 1. 🌐 Selenium E2E Web Suite (327+ Cases)
   # =========================================================================
-  backend-unit-api:
-    name: Backend Unit & Integration Tests
+  selenium-e2e:
+    name: 🌐 Selenium E2E Web Suite (327 Cases)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
-
-      - name: Set up Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-          cache: 'maven'
-
-      - name: Run Maven Test Suite
-        working-directory: ./backend
-        run: |
-          chmod +x mvnw
-          ./mvnw test -B
-
-      - name: Upload Backend Surefire Reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-surefire-reports
-          path: backend/target/surefire-reports/
-          retention-days: 30
-
-  # =========================================================================
-  # 2. Frontend TypeScript, Jest Unit Tests & Next.js Build
-  # =========================================================================
-  frontend-unit-build:
-    name: Frontend Typecheck, Jest & Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: frontend/package-lock.json
-
-      - name: Install Frontend Dependencies
-        working-directory: ./frontend
-        run: npm ci
-
-      - name: TypeScript Typecheck
-        working-directory: ./frontend
-        run: npx tsc --noEmit
-
-      - name: Run Frontend Jest Suite
-        working-directory: ./frontend
-        run: npx jest --ci --json --outputFile=test-results.json
-
-      - name: Build Next.js Bundle
-        working-directory: ./frontend
-        env:
-          NEXT_PUBLIC_BACKEND_URL: http://localhost:8080
-        run: npm run build
-
-      - name: Upload Frontend Jest Results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: frontend-jest-results
-          path: frontend/test-results.json
-          retention-days: 30
-
-  # =========================================================================
-  # 3. Mobile React Native TypeScript & Jest Tests
-  # =========================================================================
-  mobile-unit-tsc:
-    name: Mobile Typecheck & Jest Tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: mobile/package-lock.json
-
-      - name: Install Mobile Dependencies
-        working-directory: ./mobile
-        run: npm ci --legacy-peer-deps
-
-      - name: Mobile TypeScript Check
-        working-directory: ./mobile
-        run: npm run tsc
-
-      - name: Run Mobile Jest Suite
-        working-directory: ./mobile
-        run: npx jest --ci --json --outputFile=test-results.json
-
-      - name: Upload Mobile Jest Results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: mobile-jest-results
-          path: mobile/test-results.json
-          retention-days: 30
-
-  # =========================================================================
-  # 4. All Testing Suites: Selenium Web E2E, Backend Load, Appium & Reports
-  # =========================================================================
-  testing-all-suites:
-    name: Selenium E2E, Load Testing & Unified Reports
-    needs: [backend-unit-api, frontend-unit-build, mobile-unit-tsc]
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    env:
-      JWT_SECRET: ${{ secrets.JWT_SECRET || 'vhcDmPCG4eWST4HzoysATzkmLoQNRdumIjeRdODY/w4=' }}
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Set up Java JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-          cache: 'maven'
 
       - name: Set up Node.js 20
         uses: actions/setup-node@v4
@@ -164,80 +37,335 @@ jobs:
           python-version: '3.11'
           cache: 'pip'
 
-      - name: Install Python Testing Dependencies
+      - name: Install Python & Browser Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r testing/requirements.txt
-
-      - name: Download Unit Test Reports from Upstream Jobs
-        uses: actions/download-artifact@v4
-
-      - name: Arrange Downloaded Unit Reports for Exporter
-        run: |
-          mkdir -p backend/target/surefire-reports
-          cp -r backend-surefire-reports/* backend/target/surefire-reports/ || true
-          cp frontend-jest-results/test-results.json frontend/test-results.json || true
-          cp mobile-jest-results/test-results.json mobile/test-results.json || true
-          rm -rf backend-surefire-reports frontend-jest-results mobile-jest-results
-
-      - name: Ensure Google Chrome is available for Selenium
-        run: |
           if ! command -v google-chrome >/dev/null 2>&1; then
             wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb
             sudo apt-get update && sudo apt-get install -y /tmp/chrome.deb
           fi
           google-chrome --version
 
-      - name: Build Backend JAR & Frontend Local Bundle
+      - name: Install & Build Frontend Bundle
+        working-directory: ./frontend
+        env:
+          NEXT_PUBLIC_BACKEND_URL: http://localhost:8080
         run: |
-          cd backend
-          chmod +x mvnw
-          ./mvnw package -DskipTests -B
-          cd ../frontend
           npm ci
-          NEXT_PUBLIC_BACKEND_URL=http://localhost:8080 npm run build
+          npm run build
 
-      - name: Start Backend (:8080) & Frontend (:3000)
+      - name: Start Frontend Server (:3000)
         run: |
-          cd backend
-          nohup java -jar target/*.jar --spring.profiles.active=local > backend.log 2>&1 &
-          cd ..
-          python testing/scripts/wait_for_health.py http://localhost:8080/actuator/health 90 backend/backend.log
-
           cd frontend
           nohup npm run start > frontend.log 2>&1 &
           cd ..
           python testing/scripts/wait_for_health.py http://localhost:3000/login 60 frontend/frontend.log
 
-      - name: Run Backend Load Testing Suite (300+ Scenarios)
-        run: python testing/load/backend_load_unique_suite.py
+      - name: Execute Selenium Web E2E Suite
+        run: python -u testing/selenium_unique_suite.py
 
-      - name: Run Selenium Web E2E Suite (300+ Scenarios)
-        run: python testing/selenium_unique_suite.py
+      - name: Export Colored Excel Workbook
+        if: always()
+        run: python testing/scripts/export_colored_excels.py
 
-      - name: Run Appium Mobile Suite Check (300+ Scenarios)
-        run: python testing/appium/appium_unique_suite.py
+      - name: Write Suite Step Summary
+        if: always()
+        run: python testing/scripts/write_ci_step_summary.py selenium
 
-      - name: Export Unit Tests CSV, Colored Excel Workbooks & Verify Uniqueness
+      - name: Upload Selenium E2E Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-e2e-report
+          path: |
+            testing/reports/selenium_web_e2e.csv
+            testing/reports/selenium_web_e2e.xlsx
+            frontend/frontend.log
+          retention-days: 30
+
+  # =========================================================================
+  # 2. 📱 Appium Mobile Suite (344+ Cases & 83 Jest Tests)
+  # =========================================================================
+  appium-mobile:
+    name: 📱 Appium Mobile Suite (344 Cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Mobile & Python Dependencies
         run: |
+          cd mobile
+          npm ci --legacy-peer-deps
+          cd ..
+          python -m pip install --upgrade pip
+          pip install -r testing/requirements.txt
+
+      - name: Mobile TypeScript & Jest Tests
+        working-directory: ./mobile
+        run: |
+          npm run tsc
+          npx jest --ci --json --outputFile=test-results.json
+
+      - name: Execute Appium Mobile Suite Check
+        run: python -u testing/appium/appium_unique_suite.py
+
+      - name: Export Colored Excel Workbook
+        if: always()
+        run: python testing/scripts/export_colored_excels.py
+
+      - name: Write Suite Step Summary
+        if: always()
+        run: python testing/scripts/write_ci_step_summary.py appium
+
+      - name: Upload Appium Mobile Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-mobile-report
+          path: |
+            mobile/test-results.json
+            testing/reports/appium_mobile_e2e.csv
+            testing/reports/appium_mobile_e2e.xlsx
+          retention-days: 30
+
+  # =========================================================================
+  # 3. ⚡ Load & Performance Suite (317+ Scenarios)
+  # =========================================================================
+  load-performance:
+    name: ⚡ Load & Performance Suite (317 Cases)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      JWT_SECRET: ${{ secrets.JWT_SECRET || 'vhcDmPCG4eWST4HzoysATzkmLoQNRdumIjeRdODY/w4=' }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r testing/requirements.txt
+
+      - name: Package & Start Spring Boot Backend (:8080)
+        run: |
+          cd backend
+          chmod +x mvnw
+          ./mvnw package -DskipTests -B
+          nohup java -jar target/*.jar --spring.profiles.active=local > backend.log 2>&1 &
+          cd ..
+          python testing/scripts/wait_for_health.py http://localhost:8080/actuator/health 90 backend/backend.log
+
+      - name: Execute Backend Load Testing Suite
+        run: python -u testing/load/backend_load_unique_suite.py
+
+      - name: Export Colored Excel Workbook
+        if: always()
+        run: python testing/scripts/export_colored_excels.py
+
+      - name: Write Suite Step Summary
+        if: always()
+        run: python testing/scripts/write_ci_step_summary.py load
+
+      - name: Upload Load & Performance Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-performance-report
+          path: |
+            testing/reports/backend_load_results.csv
+            testing/reports/backend_load_results.xlsx
+            backend/backend.log
+          retention-days: 30
+
+  # =========================================================================
+  # 4. 🎨 Frontend UI/UX Suite (304 Jest Tests + Next.js Build)
+  # =========================================================================
+  frontend-uiux:
+    name: 🎨 Frontend UI/UX Suite (304 Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install, Typecheck, Jest & Build
+        working-directory: ./frontend
+        env:
+          NEXT_PUBLIC_BACKEND_URL: http://localhost:8080
+        run: |
+          npm ci
+          npx tsc --noEmit
+          npx jest --ci --json --outputFile=test-results.json
+          npm run build
+
+      - name: Write Suite Step Summary
+        if: always()
+        run: python testing/scripts/write_ci_step_summary.py frontend
+
+      - name: Upload Frontend UI/UX Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-uiux-report
+          path: frontend/test-results.json
+          retention-days: 30
+
+  # =========================================================================
+  # 5. ⚙️ Backend API & Unit Suite (382 Tests)
+  # =========================================================================
+  backend-api-db:
+    name: ⚙️ Backend API & Unit Suite (382 Tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Execute JUnit 5 & MockMvc Suite
+        working-directory: ./backend
+        run: |
+          chmod +x mvnw
+          ./mvnw test -B
+
+      - name: Write Suite Step Summary
+        if: always()
+        run: python testing/scripts/write_ci_step_summary.py backend
+
+      - name: Upload Backend Unit Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-unit-report
+          path: backend/target/surefire-reports/
+          retention-days: 30
+
+  # =========================================================================
+  # 6. 🏆 Master Execution Summary (Convergence Fan-In Job)
+  # =========================================================================
+  master-summary:
+    name: 🏆 Master Execution Summary
+    needs: [selenium-e2e, appium-mobile, load-performance, frontend-uiux, backend-api-db]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Python Report Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install openpyxl
+
+      - name: Download All Upstream Suite Artifacts
+        uses: actions/download-artifact@v4
+
+      - name: Consolidate Reports & Generate Colored Master Workbooks
+        run: |
+          mkdir -p backend/target/surefire-reports testing/reports
+          cp -r backend-unit-report/* backend/target/surefire-reports/ || true
+          cp frontend-uiux-report/test-results.json frontend/test-results.json || true
+          cp appium-mobile-report/test-results.json mobile/test-results.json || true
+          cp selenium-e2e-report/*.csv testing/reports/ || true
+          cp load-performance-report/*.csv testing/reports/ || true
+          cp appium-mobile-report/*.csv testing/reports/ || true
+          rm -rf backend-unit-report frontend-uiux-report appium-mobile-report selenium-e2e-report load-performance-report
+
           python testing/scripts/run_unit_and_export_csv.py
           python testing/scripts/export_colored_excels.py
           python testing/scripts/verify_all_4_csvs.py
 
-      - name: Write GitHub Actions Test Summary
+      - name: Write Master Execution Summary
         if: always()
-        run: |
-          echo "## AI Study Planner - Full CI Test Results" >> $GITHUB_STEP_SUMMARY
-          python testing/scripts/verify_all_4_csvs.py >> $GITHUB_STEP_SUMMARY || true
+        run: python testing/scripts/write_ci_step_summary.py master
 
-      - name: Upload All CSV, Excel & Log Artifacts
+      - name: Upload Consolidated Master Workbooks
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: all-test-reports
+          name: ai-study-planner-master-workbooks
           path: |
-            testing/reports/*.csv
-            testing/reports/*.xlsx
-            backend/backend.log
-            frontend/frontend.log
-          retention-days: 30
+            testing/reports/selenium_web_e2e.csv
+            testing/reports/selenium_web_e2e.xlsx
+            testing/reports/backend_load_results.csv
+            testing/reports/backend_load_results.xlsx
+            testing/reports/appium_mobile_e2e.csv
+            testing/reports/appium_mobile_e2e.xlsx
+            testing/reports/unit_tests_all*.csv
+            testing/reports/unit_tests_all.xlsx
+          retention-days: 90
+
+      - name: Enforce Upstream Suite Status
+        run: |
+          if [ "${{ needs.selenium-e2e.result }}" != "success" ] || \
+             [ "${{ needs.appium-mobile.result }}" != "success" ] || \
+             [ "${{ needs.load-performance.result }}" != "success" ] || \
+             [ "${{ needs.frontend-uiux.result }}" != "success" ] || \
+             [ "${{ needs.backend-api-db.result }}" != "success" ]; then
+            echo "One or more upstream test suites failed."
+            exit 1
+          fi
