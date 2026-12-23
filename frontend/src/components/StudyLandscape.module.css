@@ -1,0 +1,100 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --zenith: #67e8f9;
+  --horizon: #e0e7ff;
+  --mist: #eff3fa;
+  --sun: #fff7ed;
+  --cloud: rgba(255, 255, 255, 0.72);
+  --far: #93c5fd;
+  --middle: #06b6d4;
+  --snow: #eef2ff;
+  --forest: #0369a1;
+  --bank: #312e81;
+  --ink: #1e1b4b;
+  --front: #172554;
+  --lake: #60a5fa;
+  --shine: #c7d2fe;
+  background: var(--mist);
+}
+:global(.dark) .scene {
+  --zenith: #0b1020;
+  --horizon: #0369a1;
+  --mist: #0f172a;
+  --sun: #e0e7ff;
+  --cloud: rgba(165, 180, 252, 0.16);
+  --far: #0284c7;
+  --middle: #075985;
+  --snow: #67e8f9;
+  --forest: #312e81;
+  --bank: #1e1b4b;
+  --ink: #172554;
+  --front: #090d1a;
+  --lake: #1d4ed8;
+  --shine: #22d3ee;
+}
+.scene svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.balloon {
+  animation: float 8s ease-in-out infinite;
+}
+.clouds {
+  animation: drift 35s ease-in-out infinite alternate;
+}
+.birds {
+  animation: glide 16s ease-in-out infinite alternate;
+}
+.ripples {
+  opacity: 0.58;
+  animation: shimmer 6s ease-in-out infinite alternate;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(4px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(-48px);
+  }
+}
+@keyframes glide {
+  to {
+    transform: translate(46px, -20px);
+  }
+}
+@keyframes shimmer {
+  to {
+    opacity: 0.2;
+    transform: translateX(-14px);
+  }
+}
+@media (max-width: 760px) {
+  .scene svg {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: clamp(310px, 74vw, 460px);
+    width: 155%;
+    max-width: none;
+    mask-image: linear-gradient(transparent, #000 20%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none;
+  }
+}
+@media(prefers-reduced-motion:no-preference){
+ .glow{animation:daylight 9s ease-in-out infinite alternate;transform-origin:952px 320px}
+ @keyframes daylight{to{transform:scale(1.12);opacity:.69}}
+}

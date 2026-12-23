@@ -1,0 +1,25 @@
+name: Keep Backend Alive
+
+# Ping the Render backend every 14 minutes to prevent free-tier cold starts.
+on:
+  schedule:
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping Render backend health endpoint
+        run: |
+          echo "Pinging backend to prevent cold start..."
+          HTTP_STATUS=$(curl -sf -o /dev/null -w "%{http_code}" \
+            https://backend-zqnx.onrender.com/actuator/health \
+            --max-time 30 || echo "000")
+          echo "Response status: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" = "200" ]; then
+            echo "Backend is awake"
+          else
+            echo "Backend returned $HTTP_STATUS (may be waking up)"
+          fi

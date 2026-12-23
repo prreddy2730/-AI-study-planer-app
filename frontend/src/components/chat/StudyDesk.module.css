@@ -1,0 +1,150 @@
+.desk {
+  width: min(720px, calc(100% - 2.5rem));
+  margin: 1.5rem auto auto;
+  padding-bottom: 2rem;
+  flex: none;
+}
+.tabs,
+.row,
+.filter,
+.tabs a,
+.icon {
+  display: flex;
+  align-items: center;
+}
+.tabs {
+  gap: 1.45rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.tabs button,
+.tabs a,
+.more,
+.empty a {
+  font-size: 0.84rem;
+  font-weight: 550;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+}
+.tabs button {
+  padding: 0.85rem 0;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--color-primary);
+  border-color: currentColor;
+}
+.tabs a {
+  margin-left: auto;
+  gap: 0.4rem;
+  font-size: 0.79rem;
+}
+.filter {
+  gap: 0.5rem;
+  padding: 0.7rem 0.2rem;
+  color: var(--color-muted-foreground);
+  border-bottom: 1px solid var(--color-border);
+}
+.filter input {
+  outline: none;
+  width: 100%;
+  font-size: 0.87rem;
+  color: var(--color-foreground);
+}
+.filter:focus-within {
+  border-color: var(--color-primary);
+}
+.row {
+  gap: 0.85rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0.25rem;
+  cursor: pointer;
+  border-bottom: 1px solid hsl(var(--border) / 0.72);
+  transition: background 0.18s;
+}
+.row:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+.row:not(:disabled):hover {
+  background: hsl(var(--primary) / 0.05);
+}
+.row span:nth-child(2) {
+  min-width: 0;
+}
+.row strong,
+.row small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.row strong {
+  font-size: 0.94rem;
+  font-weight: 550;
+}
+.row small,
+.empty {
+  font-size: 0.81rem;
+  color: var(--color-muted-foreground);
+  margin-top: 0.15rem;
+}
+.row > svg {
+  margin-left: auto;
+  color: var(--color-muted-foreground);
+  flex: none;
+}
+.icon {
+  flex: none;
+  width: 38px;
+  height: 40px;
+  justify-content: center;
+  border-radius: 10px;
+  background: hsl(var(--primary) / 0.09);
+  color: var(--color-primary);
+}
+.row:nth-of-type(2n) .icon {
+  background: #dc9a4220;
+  color: #b67521;
+}
+.row:nth-of-type(3n) .icon {
+  background: #728ac822;
+  color: #7081b5;
+}
+.empty,
+.more {
+  padding: 1rem 0;
+}
+.tabs a:hover,
+.tabs button:hover,
+.empty a,
+.more {
+  color: var(--color-primary);
+}
+@media (max-width: 660px) {
+  .tabs a {
+    display: none;
+  }
+  .tabs {
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+  .tabs button {
+    font-size: 0.8rem;
+  }
+  .desk {
+    margin-top: 0.5rem;
+  }
+}
+
+.activity { display:flex; align-items:center; gap:10px; padding:12px 4px; font-size:.8rem; color:var(--color-muted-foreground); }
+.activity strong { color:var(--color-foreground); font-weight:600; }
+.activity svg { flex:none; }
+.activity strong + div { display:flex; gap:4px 14px; flex-wrap:wrap; margin-top:4px; }
+.activity span { display:inline-flex; gap:5px; align-items:center; }
+.activity i { width:6px; height:6px; border-radius:50%; }
+@media(prefers-reduced-motion:no-preference) {
+  .activity circle[stroke-dasharray] { animation:fillRing .8s cubic-bezier(.22,1,.36,1) backwards; transition:stroke-dashoffset .5s; }
+  @keyframes fillRing { from { stroke-dashoffset:100; } }
+}

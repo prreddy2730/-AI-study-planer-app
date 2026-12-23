@@ -1,0 +1,132 @@
+.stepperContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--color-muted, rgba(241, 245, 249, 0.6));
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: var(--app-radius-lg, 0.75rem);
+  margin-bottom: 1.25rem;
+}
+
+:global(.dark) .stepperContainer {
+  background: rgba(15, 23, 42, 0.6);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.headerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titleText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-foreground, #64748b);
+}
+
+.stepCountText {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-foreground, #0f172a);
+}
+
+.stepsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+}
+
+.iconCircle {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--app-radius-pill, 9999px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--color-background, #ffffff);
+  border: 2px solid var(--color-border, #cbd5e1);
+  color: var(--color-muted-foreground, #64748b);
+  transition: all var(--app-duration-base, 200ms) var(--app-ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.iconCircleCurrent {
+  border-color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+  color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+:global(.dark) .iconCircleCurrent {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.15);
+  color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+.iconCircleCompleted {
+  border-color: #10b981;
+  background: #10b981;
+  color: #ffffff;
+}
+
+.stepLabel {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground, #64748b);
+  transition: color var(--app-duration-fast, 150ms);
+  white-space: nowrap;
+}
+
+.stepLabelCurrent {
+  font-weight: 600;
+  color: var(--color-foreground, #0f172a);
+}
+
+:global(.dark) .stepLabelCurrent {
+  color: #f8fafc;
+}
+
+.stepLabelCompleted {
+  color: #10b981;
+}
+
+.connectorLine {
+  position: absolute;
+  top: 1rem;
+  height: 2px;
+  background: var(--color-border, #e2e8f0);
+  z-index: 1;
+  transition: all var(--app-duration-base, 200ms);
+}
+
+.connectorFilled {
+  background: #10b981;
+}
+
+@media (max-width: 640px) {
+  .stepLabel {
+    font-size: 0.65rem;
+  }
+  .iconCircle {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}

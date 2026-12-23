@@ -1,0 +1,155 @@
+.composer {
+  --tint: color-mix(in srgb, var(--color-primary) 9%, var(--color-card));
+  --spring: cubic-bezier(.19, 1.35, .34, 1);
+  position: relative;
+  padding: 9px;
+  border-radius: 23px;
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  background: var(--color-card);
+  box-shadow: 0 5px 23px -14px #312e8145;
+}
+.composer:focus-within {
+  border-color: color-mix(in srgb, var(--color-primary) 60%, var(--color-border));
+  box-shadow: 0 0 0 3px var(--tint);
+}
+.composer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: transparent;
+  border: 0;
+  color: var(--color-muted-foreground);
+  border-radius: 12px;
+  cursor: pointer;
+  min-height: 38px;
+  gap: 6px;
+  font: inherit;
+}
+.composer button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.composer button:disabled { cursor: default; }
+.composer button:not(.send):is(:hover:not(:disabled), [aria-expanded=true], [aria-pressed=true]) {
+  background: var(--tint);
+  color: var(--color-primary);
+}
+.bar, .file, .error, .tabs, .duration, .waiting, .dots { display: flex; align-items: center; }
+.bar { gap: 6px; align-items: flex-end; }
+.bar textarea {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  max-height: min(22dvh, 160px);
+  padding: 8px 3px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 24px;
+  overflow-y: auto;
+}
+.bar textarea::placeholder { color: var(--color-muted-foreground); }
+.attach, .send { width: 40px; height: 40px; }
+.composer .send {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground, white);
+  border-radius: 50%;
+}
+.composer .send:disabled { background: var(--tint); color: var(--color-primary); }
+.composer .send:disabled:not(:has(.loader)) { opacity: .65; }
+.tools { font-size: .84rem; }
+.composer .toolButton { padding: 0 10px; min-height: 40px; }
+.popover {
+  position: absolute;
+  z-index: 31;
+  bottom: calc(100% + 10px);
+  right: 0;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 32px -9px #081f1c36;
+  background: var(--color-card);
+  width: min(100%, 294px);
+  max-height: min(48dvh, 320px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.composer[data-empty=true] .popover { top: calc(100% + 10px); bottom: auto; }
+.tabs { gap: 4px; padding: 2px; margin-bottom: 4px; }
+.tabs button { flex: 1; min-width: 42px; gap: 0; }
+.tabs button span { max-width: 0; overflow: hidden; opacity: 0; }
+.tabs button[aria-pressed=true] { flex: 2.4; }
+.tabs button[aria-pressed=true] span { max-width: 90px; opacity: 1; margin-left: 7px; font-weight: 600; }
+.duration { position: relative; background: var(--tint); margin: 8px 3px; border-radius: 12px; padding: 3px; }
+.duration::before {
+  content: ''; position: absolute; inset: 3px 50% 3px 3px; border-radius: 10px;
+  background: var(--color-card); box-shadow: 0 1px 4px #081f1c1c;
+}
+.duration[data-long=true]::before { left: 50%; right: 3px; }
+.composer .duration button { position: relative; flex: 1; background: transparent !important; min-height: 32px; }
+.composer .duration button[aria-pressed=true] { font-weight: 650; }
+.composer .action { width: 100%; justify-content: space-between; padding: 0 12px; color: inherit; }
+.action svg { color: var(--color-muted-foreground); }
+.file, .error {
+  position: relative;
+  margin: 0 2px 6px;
+  padding: 4px 8px 4px 12px;
+  min-height: 42px;
+  gap: 9px;
+  font-size: .8rem;
+  border-radius: 13px;
+  background: var(--tint);
+  overflow: hidden;
+  color: var(--color-primary);
+}
+.fileName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-foreground); font-weight: 550; }
+.meta { color: var(--color-muted-foreground); white-space: nowrap; }
+.file button, .error button { width: 32px; min-height: 32px; }
+.error { color: var(--color-destructive, #b84847); justify-content: space-between; overflow-wrap: anywhere; }
+.thumbnail { flex:none; overflow:hidden; display:grid; grid-template-columns:repeat(6, 1fr); width: 30px; height: 30px; border-radius: 8px; background-size: cover; background-position: center; }
+.success { display: grid; place-items: center; width: 19px; height: 19px; background: var(--color-primary); border-radius: 50%; color: var(--color-primary-foreground, white); }
+.progress { height: 3px; position: absolute; bottom: 0; left: 0; right: 0; }
+.progress i { display: block; height: 100%; width: 34%; background: linear-gradient(90deg, var(--color-primary), #4796e3, #9177c7); }
+.waiting { gap: 8px; color: var(--color-muted-foreground); font-size: .88rem; padding: 10px 6px; }
+.dots { gap: 3px; }
+.dots i { height: 4px; width: 4px; border-radius: 50%; background: currentColor; }
+
+@media (max-width: 640px) {
+  .composer { padding: 7px; border-radius: 21px; }
+  .bar { gap: 2px; }
+  .toolButton span { display: none; }
+  .composer .toolButton { width: 38px; padding: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .composer { transition: border-color .18s, box-shadow .18s; }
+  .popover, .file, .waiting { animation: enter .23s var(--spring); }
+  .tabs button { transition: flex-grow .32s var(--spring), background-color .2s; }
+  .tabs button span { transition: max-width .3s, opacity .2s, margin-left .3s; }
+  .tabs button[aria-pressed=true] svg, .success { animation: pop .36s var(--spring); }
+  .duration::before { transition: left .22s, right .36s var(--spring); }
+  .duration[data-long=true]::before { transition: left .36s var(--spring), right .22s; }
+  .send { transition: transform .32s var(--spring), background .18s; }
+  .send:not(:disabled) { transform: translate(var(--pull-x, 0), var(--pull-y, 0)); }
+  .send:not(:disabled) svg { transform: translate(var(--pull-x, 0), var(--pull-y, 0)); transition: transform .32s var(--spring); }
+  .send:not(:disabled):active { transform: scale(.93); }
+  .loader { animation: spin .85s linear infinite; }
+  .thumbnail i { background:var(--color-card); animation:reveal .24s ease-out both; }
+  @keyframes reveal { from { opacity:1; } to { opacity:0; transform:scale(.65); } }
+  .success path { stroke-dasharray: 24; animation: draw .36s ease-out; }
+  .progress i { transition: width .25s; }
+  .progress:not([aria-valuenow]) i { animation: sweep 1.3s ease-in-out infinite; }
+  .spark { animation: spin 3.6s ease-in-out infinite; }
+  .dots i { animation: bounce .98s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .12s; }
+  .dots i:nth-child(3) { animation-delay: .24s; }
+  @keyframes enter { from { opacity: 0; transform: translateY(5px); } }
+  @keyframes pop { from { transform: scale(.65); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes draw { from { stroke-dashoffset: 24; } }
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+  @keyframes bounce { 0%, 65%, 100% { opacity: .45; } 32% { opacity: 1; transform: translateY(-3px); } }
+}

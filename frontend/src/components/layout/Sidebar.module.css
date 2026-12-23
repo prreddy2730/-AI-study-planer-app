@@ -1,0 +1,548 @@
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Sidebar â€” Premium Academic OS
+   Calm tonal elevation, theme-adaptive surfaces, resizable & collapsible
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* â”€â”€ Mobile Backdrop â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--app-z-drawer) - 1);
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+/* â”€â”€ Sidebar Container â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: var(--app-z-drawer);
+  width: var(--sidebar-width, 240px);
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--card));
+  border-right: 1px solid hsl(var(--border));
+  transition: transform var(--app-duration-slow) var(--app-ease-out);
+  font-family: var(--font-sans);
+  box-shadow: var(--app-elevation-4);
+}
+
+.sidebarOpen   { transform: translateX(0); }
+.sidebarClosed { transform: translateX(-100%); }
+
+@media (min-width: 64rem) {
+  .sidebar {
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: none;
+    border-right: 1px solid hsl(var(--border));
+    transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .sidebarResizing {
+    transition: none !important;
+  }
+  .sidebarOpen,
+  .sidebarClosed {
+    transform: none;
+  }
+}
+
+/* â”€â”€ Resizer Drag Handle (Desktop) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.resizeHandle {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .resizeHandle {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: -4px;
+    bottom: 0;
+    width: 8px;
+    cursor: col-resize;
+    z-index: 20;
+    background: transparent;
+    transition: background-color var(--app-duration-fast);
+  }
+
+  .resizeHandle:hover,
+  .resizeHandleActive {
+    background: hsl(var(--primary) / 0.4);
+  }
+}
+
+/* â”€â”€ Logo Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.logoBox {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-bottom: 1px solid hsl(var(--border));
+  flex-shrink: 0;
+}
+
+.logoBoxCollapsed {
+  justify-content: center;
+  padding: 0;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.logoIconBox {
+  transform:rotate(-5deg);
+  width: 34px;
+  height: 34px;
+  border-radius: 11px 11px 11px 4px;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity var(--app-duration-fast);
+}
+
+.logoIconBox:hover {
+  opacity: 0.9;
+}
+
+.logoIcon {
+  color: inherit;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.toggleCollapseBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--app-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--app-duration-fast), background var(--app-duration-fast), border-color var(--app-duration-fast);
+}
+
+.toggleCollapseBtn:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: hsl(var(--muted-foreground));
+  cursor: pointer;
+  padding: 6px;
+  border-radius: var(--app-radius-md);
+  transition: color var(--app-duration-fast), background var(--app-duration-fast);
+}
+
+.closeBtn:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+}
+
+/* â”€â”€ Nav Area â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.navArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.75rem 0.65rem 1.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+.navAreaCollapsed {
+  padding: 10px 0;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+
+.navArea::-webkit-scrollbar { width: 3px; }
+.navAreaCollapsed::-webkit-scrollbar { display: none; }
+.navArea::-webkit-scrollbar-track { background: transparent; }
+.navArea::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: var(--app-radius-xs); }
+
+.navSection {
+  margin-bottom: 0;
+}
+
+.navSection + .navSection {
+  padding-top: 0.85rem;
+  border-top: 1px solid hsl(var(--border) / 0.5);
+}
+
+.navSectionLabel {
+  margin: 0 0 0.5rem 0.75rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: hsl(var(--muted-foreground));
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navItemList {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* â”€â”€ Nav Link â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--app-radius-md);
+  text-decoration: none;
+  transition:
+    background-color var(--app-duration-fast) var(--app-ease-out),
+    color var(--app-duration-fast) var(--app-ease-out),
+    border-color var(--app-duration-fast) var(--app-ease-out);
+  position: relative;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.navLinkCollapsed {
+  justify-content: center;
+  padding: 0.6rem 0;
+  gap: 0;
+}
+
+.navLink:hover {
+  background: hsl(var(--foreground) / 0.04);
+  border-color: hsl(var(--border) / 0.5);
+}
+
+.navLinkActive {
+  background: hsl(var(--primary) / 0.10) !important;
+  border-color: hsl(var(--primary) / 0.18) !important;
+}
+
+/* â”€â”€ Nav Icon â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.navIcon {
+  color: hsl(var(--muted-foreground));
+  flex-shrink: 0;
+  transition: color var(--app-duration-fast);
+}
+
+.navLinkActive .navIcon {
+  color: hsl(var(--primary));
+}
+
+.navLink:hover .navIcon {
+  color: hsl(var(--foreground));
+}
+
+/* â”€â”€ Nav Text â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.navText {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(var(--muted-foreground));
+  flex: 1;
+  transition: color var(--app-duration-fast);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navLinkActive .navText {
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.navLink:hover .navText {
+  color: hsl(var(--foreground));
+}
+
+/* â”€â”€ AI Badge â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.aiBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 5px;
+  border-radius: var(--app-radius-pill);
+  background: hsl(var(--primary) / 0.1);
+  border: 1px solid hsl(var(--primary) / 0.2);
+  font-size: 0.575rem;
+  font-weight: 700;
+  color: hsl(var(--primary));
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.aiDotCollapsed {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+}
+
+/* â”€â”€ Active Indicator Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.activeIndicator {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  bottom: 25%;
+  width: 2.5px;
+  border-radius: 0 2px 2px 0;
+  background: hsl(var(--primary));
+}
+
+/* â”€â”€ User Profile Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+.userProfile {
+  padding: 0.875rem 0.875rem;
+  border-top: 1px solid hsl(var(--border));
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: hsl(var(--card));
+  position: relative;
+  flex-shrink: 0;
+}
+
+.userProfileCollapsed {
+  justify-content: center;
+  padding: 0.875rem 0;
+}
+
+.avatarImg {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  border: 1px solid hsl(var(--border));
+}
+
+.avatarFallback {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: hsl(var(--muted));
+  border: 1px solid hsl(var(--border));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+  flex-shrink: 0;
+}
+
+.userInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.userName {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tierBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.tierPremium {
+  color: #f59e0b;
+}
+
+.tierFree {
+  color: hsl(var(--muted-foreground));
+}
+
+.settingsIconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--app-radius-md);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: hsl(var(--muted-foreground));
+  transition: color var(--app-duration-fast), background var(--app-duration-fast);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.settingsIconBtn:hover {
+  color: hsl(var(--foreground));
+  background: hsl(var(--muted));
+}
+
+
+/* Keep the navigation distinct as a Sonoma frosted glass pane in either theme. */
+.sidebar {
+  --card: 196 48% 98%;
+  --background: 196 48% 97%;
+  --foreground: 205 44% 14%;
+  --muted-foreground: 204 18% 42%;
+  --primary: 199 98% 39%;
+  --primary-foreground: 0 0% 100%;
+  --border: 198 28% 84%;
+  --muted: 196 38% 92%;
+  --accent: 193 65% 92%;
+  --accent-foreground: 199 88% 32%;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-top-color: rgba(255, 255, 255, 0.94);
+}
+:global(.dark) .sidebar {
+  --card: 202 34% 13%;
+  --background: 204 38% 11%;
+  --foreground: 196 28% 96%;
+  --muted-foreground: 198 18% 72%;
+  --primary: 193 90% 56%;
+  --primary-foreground: 204 42% 8%;
+  --border: 202 24% 24%;
+  --muted: 202 28% 18%;
+  --accent: 198 38% 21%;
+  --accent-foreground: 190 92% 86%;
+  background: rgba(11, 24, 36, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+.sidebar .navLink {min-height:36px;border-radius:11px;gap:11px;padding-inline:12px;padding-block:6px}
+
+.sidebar .navSectionLabel {font-size:10px;letter-spacing:.13em;color:hsl(var(--muted-foreground));margin-bottom:6px}
+.sidebar .navSection + .navSection {margin-top:8px;padding-top:0.65rem}
+.sidebar .navText {font-size:13.5px;font-weight:500}
+.sidebar .navLinkActive {background:linear-gradient(135deg, #0284c7, #06b6d4) !important;border-color:transparent !important;box-shadow:0 8px 20px -6px rgba(2, 132, 199, 0.45)}
+.sidebar .navLinkActive :is(.navText,.navIcon) {color:#ffffff;font-weight:650}
+.sidebar :is(.aiBadge,.aiDotCollapsed,.activeIndicator) {display:none}
+.sidebar .logoBox {min-height:64px}
+.sidebar .logoText {letter-spacing:-.035em;font-size:16px}
+.sidebar .logoIconBox {background:linear-gradient(135deg, #0284c7, #06b6d4);color:#ffffff;flex-shrink:0;box-shadow:0 6px 16px -4px rgba(2, 132, 199, 0.45)}
+.sidebar .navLink:not(.navLinkActive):hover {background:rgba(2, 132, 199, 0.08)}
+:global(.dark) .sidebar .navLink:not(.navLinkActive):hover {background:rgba(255, 255, 255, 0.08)}
+.sidebar .userProfile {background:rgba(255, 255, 255, 0.35)}
+:global(.dark) .sidebar .userProfile {background:rgba(255, 255, 255, 0.05)}
+@media(min-width:64rem){
+  .sidebar {margin:12px 0 12px 12px;border-radius:22px;overflow:hidden;box-shadow:var(--glass-shadow)}
+  .sidebar .resizeHandle {right:0}
+}
+
+
+.sidebar .navLink{isolation:isolate;position:relative}
+.sidebar .navLink.navLinkActive{background:transparent!important}
+.sidebar .selectedRoute{
+ pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg, #0284c7, #06b6d4);border-radius:inherit;box-shadow:0 8px 20px -6px rgba(2, 132, 199, 0.45)
+}
+@media(prefers-reduced-motion:no-preference){
+ .navIcon{transition:transform .32s cubic-bezier(.25,1.5,.39,1)}
+ .sidebar .navLink:not(.navLinkCollapsed):hover .navIcon{transform:translateX(2px) rotate(-6deg)}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .navLinkActive .navIcon {animation:activateNav .32s var(--motion-spring)}
+  @keyframes activateNav {from{transform:translateX(-3px) scale(.8)} 62%{transform:scale(1.12)}}
+}
+
+/* Preserve a single centre line through the header, icons and account. */
+.sidebar .logoBoxCollapsed,
+.sidebar .userProfileCollapsed {
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  justify-content: center;
+}
+.logoBoxCollapsed .toggleCollapseBtn,
+.userProfileCollapsed > a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+.sidebar .navAreaCollapsed .navSection + .navSection {
+  position: relative;
+  margin: 0;
+  padding-top: 17px;
+  border: 0;
+}
+.navAreaCollapsed .navSection + .navSection::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 32px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: hsl(var(--border));
+}
+.navAreaCollapsed .navItemList {
+  align-items: center;
+  gap: clamp(2px, 1dvh - 5px, 6px);
+}
+.sidebar .navLinkCollapsed {
+  width: 44px;
+  min-height: 0;
+  height: clamp(34px, (100dvh - 210px) / 11, 44px);
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+.sidebar .navLinkCollapsed:focus-visible { outline: 2px solid var(--motion-mint); outline-offset: 1px; }
+@media (max-width: 63.999rem) {
+  .sidebar .toggleCollapseBtn { display: none; }
+}
+@media (min-width: 64rem) and (max-height: 760px) {
+  .sidebar .navArea:not(.navAreaCollapsed) { padding-block: 10px; }
+  .sidebar .navArea:not(.navAreaCollapsed) .navSection + .navSection { margin-top: 8px; padding-top: 8px; }
+  .sidebar .navArea:not(.navAreaCollapsed) .navSectionLabel { margin-bottom: 4px; }
+  .sidebar .navLink:not(.navLinkCollapsed) { min-height: 36px; padding-block: 5px; }
+}

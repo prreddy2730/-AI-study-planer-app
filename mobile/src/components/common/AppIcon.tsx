@@ -1,0 +1,91 @@
+import React from 'react';
+import Feather from 'react-native-vector-icons/Feather';
+import type {StyleProp, TextStyle} from 'react-native';
+
+export type AppIconName =
+  | 'home'
+  | 'calendar'
+  | 'clock'
+  | 'book-open'
+  | 'file-text'
+  | 'message-square'
+  | 'bar-chart-2'
+  | 'settings'
+  | 'user'
+  | 'users'
+  | 'zap'
+  | 'target'
+  | 'award'
+  | 'plus'
+  | 'edit-2'
+  | 'trash-2'
+  | 'check'
+  | 'check-circle'
+  | 'alert-triangle'
+  | 'alert-circle'
+  | 'info'
+  | 'lock'
+  | 'upload'
+  | 'upload-cloud'
+  | 'download'
+  | 'share-2'
+  | 'chevron-right'
+  | 'chevron-left'
+  | 'arrow-left'
+  | 'arrow-right'
+  | 'send'
+  | 'x'
+  | 'search'
+  | 'sliders'
+  | 'sun'
+  | 'moon'
+  | 'play'
+  | 'pause'
+  | 'rotate-ccw'
+  | 'refresh-cw'
+  | 'layers'
+  | 'menu'
+  | 'paperclip'
+  | 'log-out'
+  | 'shield'
+  | 'bell'
+  | 'trending-up'
+  | 'eye'
+  | 'list'
+  | 'grid'
+  | 'star'
+  | 'cpu'
+  | 'activity'
+  | 'folder'
+  | 'compass'
+  | 'more-vertical'
+  | 'bookmark'
+  | 'archive'
+  | 'help-circle'
+  | 'arrow-up'
+  | 'play-circle'
+  | 'clipboard'
+  | 'tag'
+  | 'message-circle'
+  | 'external-link'
+  | 'edit-3'
+  | 'video'
+  | 'link'
+  | 'image'
+  | 'circle'
+  | 'mic'
+  | 'mic-off'
+  | 'volume-2'
+  | 'volume-x'
+  | 'square';
+
+interface AppIconProps {
+  name: AppIconName;
+  size?: number;
+  color?: string;
+  style?: StyleProp<TextStyle>;
+}
+
+export function AppIcon({name, size = 18, color = '#F8FAFC', style}: AppIconProps) {
+  return <Feather name={name} size={size} color={color} style={style} />;
+}

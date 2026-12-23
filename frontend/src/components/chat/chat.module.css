@@ -1,0 +1,1109 @@
+/* ==========================================================================
+   AI Academic Tutor Workspace & Chat CSS Module
+   ========================================================================== */
+
+/* â”€â”€ Workspace Split-Pane Layout (Desktop) â”€â”€ */
+.workspaceWrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-background);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.sidebarWrapper {
+  display: none;
+  flex-shrink: 0;
+  height: 100%;
+  overflow: hidden;
+  transition: width var(--app-duration-base) var(--app-ease-out);
+  border-right: 1px solid var(--color-border);
+  background: var(--color-card);
+  position: relative;
+  z-index: 5;
+}
+@media (min-width: 768px) {
+  .sidebarWrapper {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.sidebarCollapsed {
+  width: 0 !important;
+  border-right: none !important;
+  overflow: hidden !important;
+}
+
+.sidebarNoTransition {
+  transition: none !important;
+}
+
+/* Draggable Vertical Divider (Desktop Only) */
+.resizeDivider {
+  display: none;
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background var(--app-duration-fast) ease;
+  user-select: none;
+  touch-action: none;
+}
+@media (min-width: 768px) {
+  .resizeDivider {
+    display: block;
+  }
+}
+.resizeDivider:hover,
+.resizeDividerActive {
+  background: var(--color-primary);
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 28px;
+  border-radius: 1px;
+  background: var(--color-muted-foreground);
+  opacity: 0.35;
+  transition: opacity var(--app-duration-fast) ease;
+}
+.resizeDivider:hover .resizeHandle,
+.resizeDividerActive .resizeHandle {
+  opacity: 1;
+  background: var(--color-primary-foreground, #ffffff);
+}
+
+/* Main Chat Workspace Area */
+.mainChatArea {
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background: var(--color-background);
+}
+
+/* â”€â”€ Chat Container Inner Shell â”€â”€ */
+.chatWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  flex: 1;
+  position: relative;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+/* â”€â”€ Top Header Bar â”€â”€ */
+.chatHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 10;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.btnSidebarToggleHeader {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+  border-radius: var(--app-radius-md);
+  cursor: pointer;
+  transition: all var(--app-duration-fast) ease;
+}
+@media (min-width: 768px) {
+  .btnSidebarToggleHeader {
+    display: inline-flex;
+  }
+}
+.btnSidebarToggleHeader:hover {
+  color: var(--color-foreground);
+  background: var(--app-overlay);
+  border-color: var(--color-primary);
+}
+
+.mobileHistoryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--app-overlay);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--app-radius-md);
+  cursor: pointer;
+  transition: all var(--app-duration-fast) ease;
+}
+@media (min-width: 768px) {
+  .mobileHistoryBtn {
+    display: none;
+  }
+}
+.mobileHistoryBtn:hover {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.tutorIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.tutorAvatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--app-radius-md);
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--color-primary);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tutorInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tutorName {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.tutorSubtext {
+  font-size: 0.6875rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.2;
+  margin-top: 0.1rem;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.headerNewChatBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground, #ffffff);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--app-radius-md);
+  text-decoration: none;
+  transition: opacity var(--app-duration-fast) ease, transform var(--app-duration-fast) ease;
+}
+.headerNewChatBtn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* â”€â”€ Mobile Drawer Overlay â”€â”€ */
+.mobileDrawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: flex;
+}
+@media (min-width: 768px) {
+  .mobileDrawerBackdrop {
+    display: none;
+  }
+}
+
+.mobileDrawerContent {
+  width: 82%;
+  max-width: 320px;
+  height: 100%;
+  background: var(--color-card);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  animation: slideRight 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.4);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.drawerCloseBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted-foreground);
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: var(--app-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.drawerCloseBtn:hover {
+  color: var(--color-foreground);
+  background: var(--app-overlay);
+}
+
+@keyframes slideRight {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* â”€â”€ Sidebar Container & History List â”€â”€ */
+.sidebarContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background: var(--color-card);
+  user-select: none;
+}
+
+.sidebarHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.btnNewChatSidebar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--app-overlay);
+  border: 1px solid var(--color-border);
+  border-radius: var(--app-radius-md);
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--app-duration-fast) ease;
+}
+.btnNewChatSidebar:hover {
+  background: rgba(2, 132, 199, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btnCollapseSidebar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+  border-radius: var(--app-radius-md);
+  cursor: pointer;
+  transition: all var(--app-duration-fast) ease;
+}
+.btnCollapseSidebar:hover {
+  color: var(--color-foreground);
+  background: var(--app-overlay);
+}
+
+.sidebarScrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.75rem 0.5rem;
+  scrollbar-width: thin;
+}
+
+.sidebarSkeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+
+.sidebarSkeletonItem {
+  height: 34px;
+  border-radius: var(--app-radius-md);
+  background: var(--app-overlay);
+  animation: pulseSkeleton 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseSkeleton {
+  0% { opacity: 0.5; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.5; }
+}
+
+.sidebarEmptyWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.sidebarEmptyIconBox {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--app-overlay);
+  color: var(--color-muted-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+
+.sidebarEmptyTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin: 0 0 0.25rem 0;
+}
+
+.sidebarEmptyDesc {
+  font-size: 0.6875rem;
+  color: var(--color-muted-foreground);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.sessionGroupsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sessionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sessionGroupLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+  padding: 0.25rem 0.5rem;
+}
+
+.sessionItemsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sessionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--app-radius-md);
+  text-decoration: none;
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  transition: all var(--app-duration-fast) ease;
+  min-width: 0;
+}
+.sessionRow:hover {
+  background: var(--app-overlay);
+}
+
+.sessionRowActive {
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--color-primary);
+  font-weight: 500;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+.sessionRowLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sessionRowIcon {
+  color: var(--color-muted-foreground);
+  flex-shrink: 0;
+}
+
+.sessionRowIconActive {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.sessionRowTitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sessionRowTime {
+  font-size: 0.6875rem;
+  color: var(--color-muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* â”€â”€ Primary Scrollable Message Area â”€â”€ */
+.scrollArea {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.25rem 1rem 0.5rem 1rem;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 768px) {
+  .scrollArea {
+    padding: 1.75rem 2rem 1rem 2rem;
+  }
+}
+
+.messageList {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: .25rem;
+}
+
+/* â”€â”€ Floating Jump to Bottom Button â”€â”€ */
+.floatingJumpBtn {
+  position: absolute;
+  bottom: calc(100% + 0.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--app-radius-pill);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--app-duration-fast) ease;
+  z-index: 25;
+  animation: fadeSlideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.floatingJumpBtn:hover {
+  background: var(--app-overlay);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+/* â”€â”€ Empty State & Prompt Starters â”€â”€ */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  text-align: center;
+  margin: auto 0;
+  padding: 2rem 1rem;
+  animation: fadeSlideUp 0.35s var(--app-ease-out) both;
+}
+
+.sparkleWrap {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--app-radius-lg);
+  background: rgba(2, 132, 199, 0.12);
+  color: var(--color-primary);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.emptyTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin: 0 0 0.5rem 0;
+}
+
+.emptySubtitle {
+  color: var(--color-muted-foreground);
+  font-size: 0.875rem;
+  max-width: 480px;
+  margin: 0 0 2rem 0;
+  line-height: 1.55;
+}
+
+.promptSuggestionsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 620px;
+}
+@media (min-width: 640px) {
+  .promptSuggestionsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.promptSuggestionCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.1rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--app-radius-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: all var(--app-duration-fast) ease;
+  color: var(--color-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.promptSuggestionCard:hover {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.suggestionIcon {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+/* â”€â”€ Sticky Anchored Composer â”€â”€ */
+.composerWrapper {
+  flex-shrink: 0;
+  width: 100%;
+  position: relative;
+  z-index: 20;
+}
+
+/* â”€â”€ Message Bubble & Typography â”€â”€ */
+.bubbleRow {
+  display: flex;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  animation: fadeSlideUp 0.25s var(--app-ease-out) both;
+}
+
+.bubbleRowUser {
+  justify-content: flex-end;
+}
+.bubbleRowBot {
+  justify-content: flex-start;
+}
+
+.bubbleContent {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  max-width: 88%;
+}
+@media (min-width: 768px) {
+  .bubbleContent {
+    max-width: 78%;
+  }
+}
+.bubbleContentUser {
+  flex-direction: row-reverse;
+}
+.bubbleContentBot {
+  flex-direction: row;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--app-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.avatarUser {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground, #ffffff);
+}
+.avatarBot {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+}
+
+.bubbleBox {
+  position: relative;
+  padding: 0.875rem 1.15rem;
+  border-radius: var(--app-radius-lg);
+}
+.bubbleBoxUser {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground, #ffffff);
+  border-bottom-right-radius: 2px;
+}
+.bubbleBoxBot {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  border-bottom-left-radius: 2px;
+}
+
+.bubbleText {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* Material Grounding Badge */
+.materialGroundingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  background: rgba(2, 132, 199, 0.1);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  border-radius: var(--app-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+.groundingIcon {
+  color: var(--color-primary);
+}
+
+/* Bubble Prose Typography */
+.bubbleProse {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-foreground);
+}
+
+.proseP {
+  margin: 0 0 0.85em 0;
+}
+.proseP:last-child {
+  margin-bottom: 0;
+}
+
+.proseH1 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-foreground);
+  margin: 1.25rem 0 0.5rem 0;
+  line-height: 1.35;
+}
+.proseH1:first-child {
+  margin-top: 0;
+}
+
+.proseH2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin: 1.15rem 0 0.45rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  line-height: 1.35;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.3rem;
+}
+.proseH2:first-child {
+  margin-top: 0;
+}
+
+.proseH3 {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  margin: 1rem 0 0.35rem 0;
+  line-height: 1.4;
+}
+
+.proseH4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted-foreground);
+  margin: 0.85rem 0 0.25rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.proseUl {
+  margin: 0 0 0.85em 0;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+.proseOl {
+  margin: 0 0 0.85em 0;
+  padding-left: 1.25rem;
+  list-style-type: decimal;
+}
+.proseLi {
+  margin-bottom: 0.35em;
+  line-height: 1.6;
+}
+.proseLi::marker {
+  color: var(--color-primary);
+}
+
+.proseBlockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-primary);
+  background: rgba(2, 132, 199, 0.06);
+  border-radius: 0 var(--app-radius-md) var(--app-radius-md) 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-foreground);
+}
+.proseBlockquote p {
+  margin: 0;
+}
+
+.proseHr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 1.25rem 0;
+}
+
+.proseLink {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity var(--app-duration-fast) ease;
+}
+.proseLink:hover {
+  opacity: 0.8;
+}
+
+.inlineCode {
+  background: var(--app-overlay);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--app-radius-xs);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+}
+
+.codeBlockWrapper {
+  margin: 0.85rem 0;
+  border-radius: var(--app-radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #0d1117;
+  color: #f0f6fc;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8125rem;
+}
+
+.codeBlockHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.85rem;
+  background: #161b22;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.72rem;
+  color: #8b949e;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.copyBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--app-radius-xs);
+  transition: all var(--app-duration-fast) ease;
+}
+.copyBtn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.codeContent {
+  margin: 0;
+  padding: 0.85rem;
+  overflow-x: auto;
+  line-height: 1.5;
+  scrollbar-width: thin;
+}
+
+/* GitHub Flavored Markdown Tables */
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1rem 0;
+  border-radius: var(--app-radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.gfmTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.gfmThead {
+  background: var(--app-overlay);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gfmTh {
+  padding: 0.6rem 0.85rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+
+.gfmTbody .gfmTr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--app-duration-fast) ease;
+}
+.gfmTbody .gfmTr:last-child {
+  border-bottom: none;
+}
+.gfmTbody .gfmTr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.02);
+}
+.gfmTbody .gfmTr:hover {
+  background: rgba(2, 132, 199, 0.04);
+}
+
+.gfmTd {
+  padding: 0.6rem 0.85rem;
+  color: var(--color-foreground);
+}
+
+/* Bot Action Bar */
+.botActionBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  padding-top: 0;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-muted-foreground);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all var(--app-duration-fast) ease;
+}
+.actionBtn:hover {
+  background: var(--app-overlay);
+  border-color: var(--color-border);
+  color: var(--color-foreground);
+}
+
+.timestamp {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.625rem;
+  color: var(--color-muted-foreground);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--app-duration-fast) ease;
+}
+.bubbleBox:hover .timestamp {
+  opacity: 1;
+}
+.timestampUser {
+  right: calc(100% + 0.5rem);
+}
+.timestampBot {
+  left: calc(100% + 0.5rem);
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+
+.historySearch { display:flex;align-items:center;gap:9px;flex:1;min-width:0;color:var(--color-muted-foreground);background:var(--color-background);border:1px solid var(--color-border);padding:9px 11px;border-radius:11px }
+.historySearch input{width:100%;min-width:0;font-size:.85rem;color:var(--color-foreground);outline:none}
+.historySearch:focus-within{border-color:var(--color-primary)}
+.sidebarContainer .sessionRow {padding:12px 10px;gap:10px;align-items:flex-start}
+.sessionRow .sessionRowTitle {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.4;overflow:hidden}
+.chatWrapper .chatHeader{padding:.65rem 1.25rem;min-height:56px}
+.chatWrapper .tutorIdentity {color:var(--color-primary)}
+.chatWrapper .tutorName {font-size:1.06rem}
+.chatWrapper .headerNewChatBtn {padding:9px 14px;border-radius:11px;font-weight:550}
+.chatWrapper[data-empty="true"] {overflow-y:auto}
+.chatWrapper[data-empty="true"] .chatHeader {position:sticky;top:0;z-index:25}
+.chatWrapper[data-empty="true"] .scrollArea {flex:none;overflow:visible;margin:0 auto;width:min(720px,calc(100% - 2.5rem));padding:clamp(2rem,9vh,6rem) 0 1.4rem}
+.chatWrapper[data-empty="true"] .messageList {padding:0}
+.welcome h2 {font-size:clamp(2.2rem,3.2vw,3.3rem);font-weight:550;letter-spacing:-.045em;line-height:1.16;overflow-wrap:anywhere}
+.welcome em {font-family:var(--font-serif),serif;font-size:1.1em;color:var(--color-primary);font-weight:400;letter-spacing:-.025em}
+.welcome p {margin-top:8px;font-size:.96rem;line-height:1.55;color:var(--color-muted-foreground);text-wrap:pretty}
+.chatWrapper .composerWrapper {width:min(790px,calc(100% - 2.5rem));margin:0 auto 1rem}
+.chatWrapper[data-empty="true"] .composerWrapper {width:min(720px,calc(100% - 2.5rem));margin-bottom:0}
+.messageList .bubbleBoxBot {background:transparent;box-shadow:none;border:none;padding:.25rem .6rem}
+.messageList .bubbleBoxUser {border-radius:18px 18px 5px 18px}
+@media(max-width:640px){
+ .chatWrapper .chatHeader{padding:.75rem 1rem;min-height:56px}
+ .chatWrapper .tutorIdentity svg {display:none}
+ .chatWrapper .tutorName {font-size:.89rem}
+ .chatWrapper .headerNewChatBtn {white-space:nowrap;padding:8px}
+ .chatWrapper[data-empty="true"] .scrollArea{padding:1.9rem 0 1rem}
+ .chatWrapper .composerWrapper {margin-bottom:.6rem}
+ .welcome p{font-size:.88rem}
+}
+
+
+@media(prefers-reduced-motion:no-preference){
+ .bubbleRow{animation:reply .32s cubic-bezier(.18,.95,.3,1)}
+ @keyframes reply{from{opacity:.3;transform:translateY(8px)}}
+}
+
+.streaming {white-space:pre-wrap;overflow-wrap:anywhere;padding:.25rem .6rem .75rem 3.1rem;line-height:1.72}
+.streaming::after {content:'';display:inline-block;width:.45rem;height:.9rem;background:var(--color-primary);margin-left:5px}
+.lesson {margin-block:.75rem;border-top:1px solid hsl(var(--border))}
+.lesson summary {cursor:pointer;font-weight:650;padding:.6rem 0}
+@media(prefers-reduced-motion:no-preference){
+  .lesson[open]>:not(summary){animation:unfoldLesson .24s var(--motion-ease)}
+}
+@keyframes unfoldLesson {from {opacity:0;transform:translateY(5px)}}
+
+/* Let the answer use the available reading column. Scroll wide content locally. */
+.chatWrapper, .scrollArea, .messageList, .bubbleContent, .bubbleBox, .bubbleProse,
+.bubbleProse > *, .lesson, .composerWrapper {min-width:0;}
+.chatWrapper[data-empty="false"] .messageList { max-width:clamp(860px,64vw,1160px); }
+.chatWrapper[data-empty="false"] .composerWrapper { width:min(clamp(860px,64vw,1160px),calc(100% - 3rem)); }
+.messageList .bubbleContentBot { align-items:flex-start; width:100%; max-width:100%; }
+.messageList .bubbleBoxBot { flex:1; min-width:0; max-width:100%; }
+.messageList .bubbleBoxBot .bubbleProse { font-size:clamp(1rem,.9rem + .17vw,1.125rem); line-height:1.72; overflow-wrap:anywhere; }
+.bubbleProse .proseP, .bubbleProse .proseLi { font-size:inherit; line-height:inherit; }
+.bubbleProse .proseP { max-width:85ch; }
+.bubbleProse .tableContainer { max-width:100%; overscroll-behavior-inline:contain; }
+.bubbleProse .gfmTable { font-size:.95em; table-layout:auto; }
+.bubbleProse .gfmTable :is(th,td) { white-space:normal; min-width:9.5rem; vertical-align:top; overflow-wrap:anywhere; padding:.8rem 1rem; }
+.bubbleProse .gfmThead { background:hsl(var(--primary)/.09); }
+.bubbleProse pre, .bubbleProse :global(.katex-display) { max-width:100%; padding:.4rem .1rem; overflow-x:auto; overflow-y:hidden; }
+.bubbleProse :global(.katex) { font-size:1.1em; }
+.bubbleProse :global(.katex-html) { white-space:normal; }
+.bubbleProse :global(.katex-display .katex-html) { white-space:nowrap; }
+.bubbleProse :global(.katex-display > .katex) { text-align:left; }
+.messageList .bubbleBoxBot .timestamp { top:auto; left:0; bottom:0; transform:none; }
+.bubbleBoxUser, .streaming { overflow-wrap:anywhere; }
+@media(max-width:640px){
+ .messageList .bubbleContentBot .avatar {display:none}
+ .messageList .bubbleBoxBot {padding:0}
+ .chatWrapper[data-empty="false"] .composerWrapper {width:calc(100% - 1.5rem)}
+ .messageList .bubbleContentUser {max-width:94%}
+ .bubbleProse .gfmTable :is(th,td){min-width:7.5rem;padding:.6rem}
+ .chatWrapper .scrollArea {padding-inline:1rem}
+}
+.messageList .bubbleRow:last-child { margin-bottom:0; }
+@media(max-width:640px) { .streaming {padding-left:0;} }
+@media(prefers-reduced-motion:no-preference) {
+  .streaming::after { animation:caret .85s ease-in-out infinite alternate; }
+  @keyframes caret { to {opacity:.2;} }
+}
+@media(prefers-reduced-motion:reduce) {
+  .bubbleRow, .floatingJumpBtn { animation:none; }
+  .scrollArea { scroll-behavior:auto; }
+}

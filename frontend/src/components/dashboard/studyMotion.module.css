@@ -1,0 +1,22 @@
+.calendar{display:grid;grid-template-columns: minmax(180px,1fr) minmax(310px,2fr);gap:12px 24px;padding:22px;border:1px solid var(--glass-border);border-top-color:var(--glass-highlight);background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-shadow);border-radius:22px;margin-block:18px;align-items:center}
+.calendar strong{font-size:1.35rem;letter-spacing:-.03em}
+.calendar p,.calendar small{color:hsl(var(--muted-foreground));font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.tiles button{min-width:0;min-height:32px;font-size:12px;line-height:1;border-radius:8px;background:hsl(var(--muted));font-variant-numeric:tabular-nums}
+.tiles button[data-used=true]{background:#0284c7;color:white}
+.tiles button[aria-pressed=true]{outline:2px solid #d89939;outline-offset:1px}
+.calendar small{grid-column:2}
+.streak{display:inline-block;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.calendar{grid-template-columns:1fr}.calendar small{grid-column:1}.tiles{grid-template-columns:repeat(7,1fr)}}
+@media(prefers-reduced-motion:no-preference){.streak,.tiles button{animation:arrive .45s cubic-bezier(.19,1.36,.45,1) backwards}.tiles button:hover{transform:translateY(-2px)}@keyframes arrive{from{transform:translateY(6px) scale(.93);opacity:.4}}}
+
+.week {font-size:12px;display:grid;gap:7px}
+.week>div:first-child {display:flex;justify-content:space-between}
+.week .tiles {grid-template-columns:repeat(7,minmax(0,1fr))}
+.week small {color:hsl(var(--muted-foreground));font-size:12px}
+.streak {position:relative}
+.burst {position:absolute;top:50%;right:5px;width:4px;height:4px;border-radius:50%;opacity:0;background:var(--motion-amber)}
+@media(prefers-reduced-motion:no-preference){
+ .burst {animation:milestone .95s var(--motion-ease) both}
+ @keyframes milestone{0%{opacity:1;box-shadow:0 0 var(--motion-amber)}to{opacity:0;box-shadow:24px -8px var(--motion-amber),14px 19px #e27730,-5px -26px #e27730,-15px 24px #0284c7,-24px -14px var(--motion-amber)}}
+}

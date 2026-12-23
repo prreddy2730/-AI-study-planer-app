@@ -1,0 +1,295 @@
+.container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: var(--color-foreground);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.itemCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  border-radius: var(--app-radius-lg);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform var(--app-duration-slow) var(--app-ease-spring),
+              border-color var(--app-duration-base) var(--app-ease-out);
+  /* The page sets an `animationDelay` per card for a staggered entrance, but the
+     animation itself was only ever declared on the wrapper â€” so every delay was
+     applied to nothing and the cards appeared all at once. */
+  animation: fadeSlideUp var(--app-duration-slow) var(--app-ease-out) both;
+}
+.itemCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--app-hairline-strong);
+}
+
+.itemUrgent0 {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+.itemUrgent1 {
+  background: rgba(245, 158, 11, 0.05);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.leftCol {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  /* Was unconstrained, so a long subject name pushed the progress ring off the
+     card instead of wrapping. */
+  min-width: 0;
+  flex: 1;
+}
+
+/* Replaces `style={{ flex: 1 }}` â€” same effect, but it can be read alongside the
+   rest of the card's layout instead of being buried in the JSX. */
+.leftBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.rankBadge {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.rank0 { background: #ef4444; color: #fff; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4); }
+.rank1 { background: #f59e0b; color: #fff; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4); }
+.rankRest { background: var(--app-overlay-strong); color: var(--color-muted-foreground); }
+
+.subjectName {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.alertMsg {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #f59e0b;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.skeletonCard {
+  height: 100px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--app-radius-lg);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.priorityScoreBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--app-radius-pill);
+  font-family: var(--font-display), sans-serif;
+}
+.priorityHigh { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+.priorityMed { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+.priorityLow { background: rgba(6, 182, 212, 0.15); color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); }
+
+.reasonsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.reasonItem {
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.studyTimeBadge {
+  font-size: 0.6875rem;
+  color: #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--app-radius-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  width: fit-content;
+}
+
+/* â”€â”€ Adaptive stage + material coverage â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   The ranking already said *how urgent* a subject is; this says what the planner
+   is actually doing with it â€” learning new topics, revising, or drilling a weak
+   area â€” and how much of the student's own uploaded material is behind that. */
+.stageBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.stageBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  width: fit-content;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--app-radius-pill);
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  color: #c4b5fd;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.coverageRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-width: 22rem;
+}
+
+.coverageLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.6875rem;
+  color: var(--color-muted-foreground);
+}
+
+.coverageTrack {
+  height: 4px;
+  width: 100%;
+  border-radius: var(--app-radius-pill);
+  background: var(--app-overlay);
+  overflow: hidden;
+}
+
+.coverageFill {
+  height: 100%;
+  border-radius: var(--app-radius-pill);
+  background: var(--color-primary);
+  transition: width var(--app-duration-slower) var(--app-ease-out);
+}
+
+/* â”€â”€ Responsive â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   At 375px the rank badge, the copy and a 64px ring in one row left the subject
+   name a few characters wide. Stack the ring under the copy instead. */
+@media (max-width: 640px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .list {
+    margin-top: 1.5rem;
+  }
+
+  .itemCard {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .leftCol {
+    gap: 0.875rem;
+    width: 100%;
+  }
+
+  .rankBadge {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .subjectName {
+    font-size: 1.0625rem;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.container {
+  max-width: 1200px;
+  padding: 0;
+}
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+}
+.list .itemCard {
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.9rem;
+  box-shadow: none;
+  border-radius: 20px;
+  padding: 1.25rem;
+}
+.list .itemCard:first-child {
+  grid-column: 1/-1;
+  background: linear-gradient(115deg, hsl(var(--primary) / 0.1), transparent), var(--color-card);
+}
+.list .leftCol {
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.subjectName a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 530px) {
+  .list .itemCard {
+    flex-direction: column;
+    padding: 1rem;
+  }
+  .leftCol {
+    width: 100%;
+  }
+}

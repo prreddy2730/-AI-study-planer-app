@@ -1,0 +1,82 @@
+.form {
+  display:flex; flex-direction:column; gap:1.3rem; min-height:100%;
+  font-size:.9rem;
+}
+.form legend,.form label { font-weight:550; font-size:.925rem; }
+.form button { cursor:pointer; }
+.form button:disabled { cursor:default; opacity:.5; }
+.form button:focus-visible {outline:2px solid hsl(var(--foreground));outline-offset:3px}
+.preview {
+  display:flex; align-items:center; gap:1.25rem; padding:1.2rem 1.35rem;
+  border:1px solid color-mix(in srgb,var(--tone) 25%,hsl(var(--border)));
+  border-radius:20px;
+  background:linear-gradient(118deg,color-mix(in srgb,var(--tone) 18%,hsl(var(--card))),color-mix(in srgb,var(--tone) 5%,hsl(var(--card))));
+}
+.book {
+  width:54px; height:68px; flex:none; position:relative; display:grid; place-items:center;
+  color:white; background:linear-gradient(90deg,#00113333,transparent 8%,#ffffff38 11%,transparent 15%),var(--tone);
+  transform:perspective(210px) rotateY(16deg) rotateZ(-10deg);
+  border-radius:5px 9px 9px 5px; border-bottom:3px solid #fff7dc;
+  box-shadow:0 3px var(--tone),0 9px 13px #10293424;
+}
+.book::after {
+  content:''; position:absolute; bottom:-10px; right:9px; width:7px; height:18px;
+  background:#ffd383; clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);
+}
+.details {display:grid; gap:4px; min-width:0}
+.details strong {font:600 1.38rem/1.15 var(--font-display); letter-spacing:-.03em; overflow-wrap:anywhere}
+.details span,.scale,.form p {font-size:.8rem; color:hsl(var(--muted-foreground))}
+.form p[role=alert] {color:hsl(var(--destructive))}
+.palette,.levels,.quick {display:grid; gap:7px; grid-template-columns:repeat(5,1fr); margin-top:.6rem}
+.palette {grid-template-columns:repeat(10,1fr);gap:5px}
+.palette button {
+  display:grid; place-items:center; width:100%; aspect-ratio:1; border-radius:50%;
+  background:var(--tone); color:white; box-shadow:inset 0 0 0 1px #0001;
+}
+.palette button[aria-pressed=true] {outline:2px solid var(--tone);outline-offset:2px}
+.palette svg {filter:drop-shadow(0 1px 2px #0007)}
+.levels button,.quick button {
+  padding:.55rem 0; border:1px solid hsl(var(--border)); border-radius:11px; font-weight:550;
+}
+.quick button {font-size:.8rem;padding:.4rem 0}
+.levels button[aria-pressed=true],.quick button[aria-pressed=true] {
+  background:hsl(var(--primary));color:hsl(var(--primary-foreground));border-color:transparent;
+}
+.scale {display:flex;justify-content:space-between;margin-top:.35rem}
+.scale strong {color:hsl(var(--primary));font-weight:550}
+.goal {
+  display:flex; align-items:center; margin-top:.4rem; padding:0 .9rem;
+  background:hsl(var(--background)); border:1px solid hsl(var(--border)); border-radius:12px;
+}
+.goal:focus-within {outline:2px solid hsl(var(--primary))}
+.goal input {width:100%; padding:.7rem 0; outline:none; background:none}
+.goal span {color:hsl(var(--muted-foreground))}
+.form p {margin-top:.5rem}
+.actions {
+  position:sticky; bottom:-1.25rem; z-index:1; display:flex; gap:.75rem; margin-top:auto;
+  padding:1rem 0; border-top:1px solid hsl(var(--border));background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+@media(max-width:400px){
+  .palette {grid-template-columns:repeat(5,1fr);gap:10px}
+  .palette button {max-width:36px}
+  .form input {font-size:1rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .form button {transition:transform .18s,background-color .18s}
+  .form button:hover:not(:disabled){transform:translateY(-2px)}
+  .form button:active:not(:disabled){transform:scale(.96)}
+  .book {transition:transform .45s,background-color .32s}
+  .form:focus-within .book {transform:perspective(210px) rotateY(-9deg) rotateZ(-4deg)}
+  :global([aria-modal=true]) .preview {animation:arrive .4s ease-out}
+}
+@keyframes arrive {from {opacity:0;transform:translateY(10px)}}
+
+@media(prefers-reduced-motion:no-preference){
+ .preview {transition:background .3s,border-color .3s}
+ .preview:has(+ *) {transform-origin:left}
+ .preview strong {transition:color .25s}
+ .preview ~ * button[aria-pressed=true]{animation:selectLevel .28s var(--motion-spring)}
+ .preview ~ * input[type=range] {accent-color:hsl(var(--primary));transition:scale .24s var(--motion-spring)}
+ .preview ~ * input[type=range]:active {scale:1.01}
+ @keyframes selectLevel{from{transform:translateY(2px) scale(.93)}}
+}

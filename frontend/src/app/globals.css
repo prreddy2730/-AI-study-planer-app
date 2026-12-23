@@ -1,0 +1,778 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   AI Study Planner — Global Stylesheet
+   Premium AI SaaS Design System
+
+   Inter and Outfit are self-hosted through `next/font/google` in app/layout.tsx,
+   which exposes them as --font-sans / --font-display. Do not re-add an
+   @import from fonts.googleapis.com: it blocks first render on two extra
+   round-trips and re-downloads families the app already ships.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Tailwind v4 does not pick up tailwind.config.ts on its own — it has to be
+   pointed at it. Without this line the config was inert, which cost two things
+   the app was already written to rely on:
+     • `darkMode: "class"` — so every `dark:` utility keyed off the OS setting
+       instead of the app's own theme switch, and stayed light for anyone who
+       picked Dark on a light system;
+     • the `tailwindcss-animate` plugin — so `animate-in`, `fade-in` and
+       `slide-in-from-*` (toasts, offline banner, loading skeletons) emitted
+       nothing at all.
+   The config file is also what components.json points at, so it stays. */
+@config "../../tailwind.config.ts";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius: 0.5rem;
+}
+
+/* ── Light Mode (macOS Sonoma Airy Silver Glass) ────────────────────────── */
+:root {
+  --background: 196 45% 96%;
+  --foreground: 205 44% 12%;
+  --card: 196 50% 99%;
+  --card-foreground: 205 44% 12%;
+  --popover: 196 55% 99%;
+  --popover-foreground: 205 44% 12%;
+  --primary: 199 98% 39%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 198 36% 93%;
+  --secondary-foreground: 205 44% 15%;
+  --muted: 198 32% 93%;
+  --muted-foreground: 204 18% 42%;
+  --accent: 193 65% 92%;
+  --accent-foreground: 199 88% 30%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 199 28% 85%;
+  --input: 199 28% 85%;
+  --ring: 199 98% 39%;
+
+  /* Sonoma Frosted Glass Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --glass-bg-subtle: rgba(240, 250, 255, 0.54);
+  --glass-border: rgba(148, 163, 184, 0.28);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --glass-blur: blur(24px) saturate(185%);
+  --glass-shadow: 0 10px 32px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-shadow-hover: 0 16px 40px -8px rgba(2, 132, 199, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  /* Semantic Theme Tokens for universal CSS & CSS Module consumption */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Sonoma Academic OS Typography & Elevation */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Inter', -apple-system, 'SF Pro Display', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --shadow-card: 0 8px 28px -6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-elevated: 0 18px 44px -10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+
+  /* Sonoma Ocean Cyan & Aqua Accent Gradients */
+  --app-gradient-primary: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%);
+  --app-gradient-hero: linear-gradient(180deg, rgba(2, 132, 199, 0.06) 0%, transparent 100%);
+  --app-gradient-card-top: linear-gradient(90deg, #0284C7 0%, #06B6D4 100%);
+  --app-gradient-accent: rgba(2, 132, 199, 0.12);
+  --app-glow-primary: 0 8px 24px -6px rgba(2, 132, 199, 0.35);
+  --app-glow-primary-strong: 0 12px 30px -6px rgba(6, 182, 212, 0.42);
+
+  /* Sidebar layout token */
+  --sidebar-width: 260px;
+
+  /* Chart colour palette */
+  --chart-1: #0284C7;
+  --chart-2: #06B6D4;
+  --chart-3: #0EA5E9;
+  --chart-4: #14B8A6;
+  --chart-5: #10B981;
+
+  /* ── Elevation system ──────────────────────────────────────────────────────── */
+  --app-elevation-0: none;
+  --app-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --app-elevation-2: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --app-elevation-3: 0 6px 14px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --app-elevation-4: 0 12px 24px -4px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --app-elevation-5: 0 20px 32px -6px rgba(0, 0, 0, 0.12), 0 8px 12px -4px rgba(0, 0, 0, 0.06);
+
+  /* ── Shared scales ────────────────────────────────────────────────────── */
+  --app-radius-xs: 0.25rem;    /* 4px: inline chips, tags */
+  --app-radius-sm: 0.375rem;   /* 6px: compact controls */
+  --app-radius-md: 0.5rem;     /* 8px: buttons, inputs, badges */
+  --app-radius-lg: 0.875rem;   /* 14px: cards, panels, widgets */
+  --app-radius-xl: 1.25rem;    /* 20px: modals, hero containers */
+  --app-radius-2xl: 1.5rem;    /* 24px: large takeovers */
+  --app-radius-pill: 9999px;   /* status pills, avatars, rounded tabs */
+
+  /* Motion tokens */
+  --app-duration-instant: 100ms;
+  --app-duration-fast: 150ms;
+  --app-duration-base: 200ms;
+  --app-duration-slow: 300ms;
+  --app-duration-slower: 400ms;
+
+  --app-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --app-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --app-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  /* Stacking order */
+  --app-z-sticky: 40;
+  --app-z-drawer: 50;
+  --app-z-overlay: 60;
+  --app-z-modal: 70;
+  --app-z-popover: 80;
+  --app-z-toast: 90;
+  --app-z-takeover: 200;
+
+  /* High contrast accessible focus ring */
+  --app-focus-ring: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
+
+  /* Tonal overlays */
+  --app-overlay-subtle: hsl(var(--foreground) / 0.02);
+  --app-overlay: hsl(var(--foreground) / 0.04);
+  --app-overlay-strong: hsl(var(--foreground) / 0.08);
+  --app-hairline: hsl(var(--foreground) / 0.06);
+  --app-hairline-strong: hsl(var(--foreground) / 0.12);
+
+  color-scheme: light;
+}
+
+/* ── Dark Mode (macOS Sonoma Obsidian Frosted Glass) ──────────────────────── */
+.dark {
+  color-scheme: dark;
+  --background: 204 42% 8%;
+  --foreground: 196 25% 96%;
+  --card: 202 34% 12%;
+  --card-foreground: 196 25% 96%;
+  --popover: 202 32% 14%;
+  --popover-foreground: 196 25% 96%;
+  --primary: 193 90% 56%;
+  --primary-foreground: 204 42% 8%;
+  --secondary: 202 28% 17%;
+  --secondary-foreground: 196 25% 96%;
+  --muted: 202 26% 18%;
+  --muted-foreground: 198 18% 72%;
+  --accent: 198 40% 19%;
+  --accent-foreground: 190 92% 82%;
+  --destructive: 0 72% 56%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 202 24% 24%;
+  --input: 202 24% 24%;
+  --ring: 193 90% 56%;
+
+  /* Dark Sonoma Frosted Glass Tokens */
+  --glass-bg: rgba(13, 28, 42, 0.64);
+  --glass-bg-elevated: rgba(18, 38, 56, 0.82);
+  --glass-bg-subtle: rgba(10, 22, 34, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+  --glass-blur: blur(26px) saturate(185%);
+  --glass-shadow: 0 12px 34px -6px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --glass-shadow-hover: 0 18px 44px -8px rgba(6, 182, 212, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+
+  /* Semantic Theme Tokens for universal CSS & CSS Module consumption */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --shadow-card: 0 10px 30px -6px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --shadow-elevated: 0 18px 44px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  --app-gradient-primary: linear-gradient(135deg, #06B6D4 0%, #0EA5E9 100%);
+  --app-gradient-hero: linear-gradient(180deg, rgba(6, 182, 212, 0.08) 0%, transparent 100%);
+  --app-gradient-card-top: linear-gradient(90deg, #22D3EE 0%, #38BDF8 100%);
+  --app-gradient-accent: rgba(6, 182, 212, 0.16);
+  --app-glow-primary: 0 8px 24px -6px rgba(6, 182, 212, 0.35);
+  --app-glow-primary-strong: 0 12px 30px -6px rgba(14, 165, 233, 0.45);
+
+  --chart-1: #22D3EE;
+  --chart-2: #38BDF8;
+  --chart-3: #06B6D4;
+  --chart-4: #2DD4BF;
+  --chart-5: #34D399;
+
+  /* Dark mode elevation uses soft ambient shadows and crisp hairline borders */
+  --app-elevation-0: none;
+  --app-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --app-elevation-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --app-elevation-3: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --app-elevation-4: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --app-elevation-5: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --app-overlay-subtle: rgba(255, 255, 255, 0.02);
+  --app-overlay: rgba(255, 255, 255, 0.04);
+  --app-overlay-strong: rgba(255, 255, 255, 0.08);
+  --app-hairline: rgba(255, 255, 255, 0.05);
+  --app-hairline-strong: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+}
+
+/* ── Sleek Universal Scrollbars ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+* {
+  border-color: hsl(var(--border));
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+
+body {
+  background-color: #ECF7FB;
+  background-image:
+    radial-gradient(ellipse 68% 55% at 8% 6%, rgba(103, 232, 249, 0.30) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 48% at 92% 14%, rgba(56, 189, 248, 0.28) 0%, transparent 60%),
+    radial-gradient(ellipse 62% 50% at 80% 90%, rgba(165, 243, 252, 0.30) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 45% at 18% 88%, rgba(186, 230, 253, 0.28) 0%, transparent 58%);
+  background-attachment: fixed;
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  letter-spacing: -0.011em;
+}
+
+.dark body {
+  background-color: #07111A;
+  background-image:
+    radial-gradient(ellipse 72% 54% at 12% 8%, rgba(2, 132, 199, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 88% 18%, rgba(6, 182, 212, 0.18) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 52% at 78% 88%, rgba(20, 184, 166, 0.14) 0%, transparent 64%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+/* ── Form Controls & Native Dropdown Option Theming ─────────────────────── */
+select {
+  color-scheme: light dark;
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+select option,
+select optgroup {
+  background-color: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+
+select option:disabled {
+  color: hsl(var(--muted-foreground));
+}
+
+.dark select {
+  color-scheme: dark;
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.dark select option,
+.dark select optgroup {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.dark select option:disabled {
+  color: #64748b;
+}
+
+:root:not(.dark) select option,
+:root:not(.dark) select optgroup {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+:root:not(.dark) select option:disabled {
+  color: #94a3b8;
+}
+
+
+/* One visible focus ring for the whole app. Keyboard users always get a ring;
+   pointer users never see one. Components may override the offset, not the
+   presence of the ring. */
+:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: var(--app-focus-ring);
+}
+
+/* Interactive elements should be at least a comfortable thumb-tap on touch
+   devices. Scoped to coarse pointers so desktop density is untouched, and
+   opt-out-able with `data-compact` for genuinely dense controls. */
+@media (pointer: coarse) {
+  button:not([data-compact]),
+  [role='button']:not([data-compact]),
+  a[role='button'],
+  summary,
+  select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── macOS Sonoma Frosted Glass Surfaces & Overlays ────────────────────────── */
+.glass-surface {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-highlight);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.66);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: 0 8px 28px -8px rgba(15, 23, 42, 0.07), inset 0 -1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.dark .glass-header {
+  background: rgba(15, 21, 37, 0.68);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.44);
+}
+
+.glass-popover {
+  background: var(--glass-bg-elevated);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-highlight);
+  box-shadow: 0 20px 48px -12px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .glass-popover {
+  background: var(--glass-bg-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 52px -12px rgba(0, 0, 0, 0.6);
+}
+
+.glass-scrim {
+  background: rgba(15, 23, 42, 0.36);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* ── Accent top bar — 2px subtle strip atop key highlight panels ────────── */
+.accent-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--app-gradient-card-top);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-rise {
+  animation: fade-rise 0.8s ease-out both;
+}
+
+.animate-fade-rise-delay {
+  animation: fade-rise 0.8s ease-out 0.2s both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fade-rise 0.8s ease-out 0.4s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-fade-rise-delay,
+  .animate-fade-rise-delay-2 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ── Premium Global Keyframe Animations ─────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.02); }
+}
+
+@keyframes statusPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* Page transitions (see the ::view-transition rules below). */
+@keyframes vtFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes vtFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-4px); }
+}
+
+/* ── Standardized Motion & Typography Utility Classes ──────────────────────── */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.anim-fade-in {
+  animation: fadeIn var(--app-duration-base) var(--app-ease-out) both;
+}
+
+.anim-slide-up {
+  animation: slideUp var(--app-duration-slow) var(--app-ease-out) both;
+}
+
+.anim-scale-in {
+  animation: scaleIn var(--app-duration-base) var(--app-ease-out) both;
+}
+
+.anim-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+.status-pulse-dot {
+  animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+.anim-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-down {
+  animation: slideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ── Shared interaction patterns ─────────────────────────────────────────────
+   Defined once here rather than re-invented per CSS Module, so a card on the
+   dashboard reacts exactly like a card on the exams page. */
+
+/* Entrance for a list/grid of cards. Put `.stagger` on the container: each
+   direct child fades up slightly after the one before it. Pure CSS — no
+   scroll listeners, no per-item state, no re-renders. */
+.stagger > * {
+  animation: fadeUp var(--app-duration-slower) var(--app-ease-out) both;
+}
+.stagger > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger > *:nth-child(2)  { animation-delay: 40ms; }
+.stagger > *:nth-child(3)  { animation-delay: 80ms; }
+.stagger > *:nth-child(4)  { animation-delay: 120ms; }
+.stagger > *:nth-child(5)  { animation-delay: 160ms; }
+.stagger > *:nth-child(6)  { animation-delay: 200ms; }
+.stagger > *:nth-child(7)  { animation-delay: 240ms; }
+.stagger > *:nth-child(8)  { animation-delay: 280ms; }
+/* Anything past the eighth item arrives with the eighth — a long list should
+   not make the reader wait for a wave to cross the screen. */
+.stagger > *:nth-child(n + 9) { animation-delay: 280ms; }
+
+/* A card that responds to the pointer. Only transform/box-shadow animate, so
+   this stays on the compositor and never triggers layout. */
+.card-interactive {
+  transition:
+    transform var(--app-duration-base) var(--app-ease-out),
+    box-shadow var(--app-duration-base) var(--app-ease-out),
+    border-color var(--app-duration-fast) linear;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+.card-interactive:active {
+  transform: translateY(0);
+  transition-duration: var(--app-duration-instant);
+}
+
+/* Elevation utilities — map the token ladder to reusable classes. */
+.elevation-0 { box-shadow: var(--app-elevation-0); }
+.elevation-1 { box-shadow: var(--app-elevation-1); }
+.elevation-2 { box-shadow: var(--app-elevation-2); }
+.elevation-3 { box-shadow: var(--app-elevation-3); }
+.elevation-4 { box-shadow: var(--app-elevation-4); }
+.elevation-5 { box-shadow: var(--app-elevation-5); }
+
+/* ── Tactile press feedback. Deliberately declares only the :active transform and
+    no `transition` of its own, so it can be combined with a component's own
+    transition utilities without clobbering them. */
+.press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Keyboard-only bypass of the sidebar/topbar, visible only while focused. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: var(--app-z-takeover);
+  padding: 0.625rem 1rem;
+  border-radius: var(--app-radius-md);
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--app-duration-base) var(--app-ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Screen-reader-only text that still becomes visible on focus. */
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Page transitions ────────────────────────────────────────────────────────
+   Driven by React's <ViewTransition> in the dashboard layout, which hands the
+   work to the browser's View Transitions API. No animation library, no JS on
+   the interaction path.
+
+   `root` is the snapshot the browser takes of the document by default. The
+   page body is pulled out of it into its own `.page-body` group, so all that
+   is left in `root` is the chrome (sidebar + topbar) — and that must not
+   animate, or every navigation would read as a full page reload. */
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(.page-body) {
+  animation: vtFadeOut var(--app-duration-fast) var(--app-ease-in-out) both;
+}
+
+::view-transition-new(.page-body) {
+  animation: vtFadeIn var(--app-duration-slow) var(--app-ease-out) both;
+}
+
+/* ── Accessibility: Reduced Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    /* Staggered entrances (`.stagger`, the priority and settings cards) combine a
+       delay with `animation-fill-mode: both`, which holds the element at its
+       `from` keyframe — opacity 0 — for the whole delay. Collapsing the duration
+       alone would leave content invisible for up to half a second and then snap
+       in, which is worse than the animation. */
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* View-transition pseudo-elements live outside the normal element tree, so
+     the universal selector above never reaches them. Without this, page
+     transitions would keep animating for people who asked us not to. */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+
+  /* Hover lifts and press scales are movement too. */
+  .card-interactive:hover,
+  .press:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+:root {
+  --motion-emerald:#0369A1; --motion-mint:#BAE6FD; --motion-ai:#22D3EE;
+  --motion-amber:#F5B942; --motion-sky:#60A5FA; --motion-ivory:#EFF3FA;
+  --motion-midnight:#0B1020; --motion-ease:cubic-bezier(.18,.82,.21,1);
+  --motion-spring:cubic-bezier(.18,1.32,.34,1);
+  --background:220 42% 96%;
+}
+.dark { --background:226 36% 8%; --card:225 30% 13% }
+body {background-color:var(--motion-ivory)}
+.dark body {background-color:var(--motion-midnight)}
+:where(button,a,input,summary):focus-visible {outline:2px solid hsl(var(--primary));outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  body,main,nav,aside,header {transition:background-color .27s,color .2s}
+  ::view-transition-group(planner-current){animation-duration:330ms;animation-timing-function:var(--motion-spring)}
+  #main-content :is(button,a):active:not(:disabled){scale:.98}
+  #main-content :is(button,a){transition-property:background-color,box-shadow,transform,color,scale;transition-duration:.21s}
+  #main-content :is([role="progressbar"],progress){transition:width .5s var(--motion-ease)}
+  .motion-schedule i{animation:arrange .9s var(--motion-ease) infinite alternate}
+  @keyframes arrange{from{transform:translateY(-5px) scaleY(.4);opacity:.32}to{transform:none}}
+}
+.motion-schedule {display:inline-flex;height:18px;align-items:end;gap:3px;margin-right:8px}
+.motion-schedule i{width:5px;height:14px;display:inline-block;border-radius:3px;background:currentColor}
+.motion-schedule i:nth-child(2){height:9px;animation-delay:.18s}
+.motion-schedule i:nth-child(3){height:17px;animation-delay:.36s}

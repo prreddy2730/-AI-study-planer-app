@@ -1,0 +1,376 @@
+.container {
+  padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: var(--color-foreground);
+}
+
+.stepIndicator {
+  display: flex;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
+.stepNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepCircle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--app-duration-slow) var(--app-ease-spring);
+}
+
+.stepCircleDone {
+  background: var(--color-primary);
+  color: var(--color-background);
+  border: 1px solid var(--color-primary);
+}
+
+.stepCircleActive {
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+}
+
+.stepCirclePending {
+  background: transparent;
+  color: var(--color-muted-foreground);
+  border: 1px solid var(--color-input);
+}
+
+.stepLabel {
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .stepLabel { display: block; }
+}
+
+.stepLabelActive { color: var(--color-primary); }
+.stepLabelPending { color: var(--color-muted-foreground); }
+
+.stepLine {
+  flex: 1;
+  height: 1px;
+  margin: 0 0.5rem;
+  transition: background var(--app-duration-slow);
+}
+
+.stepLineDone { background: var(--color-primary); }
+.stepLinePending { background: var(--color-input); }
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--app-radius-md);
+  padding: 2rem;
+  min-height: 360px;
+  animation: fadeSlideUp 0.4s var(--app-ease-out) both;
+}
+
+.stepTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+  margin: 0 0 1.5rem 0;
+}
+
+.subjectList, .styleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.selectableCard {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border-radius: var(--app-radius-md);
+  /* These are the pickable subject/style options â€” an unfilled control whose
+     border is the only thing separating one choice from the next. */
+  border: 1px solid var(--color-input);
+  background: transparent;
+  transition: all var(--app-duration-slow) var(--app-ease-spring);
+  cursor: pointer;
+  text-align: left;
+}
+
+.selectableCard:hover {
+  background: hsl(var(--foreground) / 0.05);
+  transform: translateY(-2px);
+}
+
+.selectableCardSelected {
+  border-color: var(--color-primary);
+  background: rgba(6, 182, 212, 0.05);
+}
+.selectableCardSelected:hover {
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.subjectInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.subjectColor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.subjectName {
+  font-weight: 500;
+  color: var(--color-foreground);
+  font-size: 0.9375rem;
+}
+
+.checkboxIcon {
+  color: var(--color-muted-foreground);
+}
+.selectableCardSelected .checkboxIcon {
+  color: var(--color-primary);
+}
+
+.hoursHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.hoursValue {
+  font-family: var(--font-display), sans-serif;
+  font-size: 4rem;
+  font-weight: 400;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.hoursUnit {
+  font-size: 1.125rem;
+  color: var(--color-muted-foreground);
+}
+
+.rangeInput {
+  width: 100%;
+  accent-color: var(--color-primary);
+  height: 4px;
+  background: var(--color-input);
+  border-radius: var(--app-radius-xs);
+  outline: none;
+  -webkit-appearance: none;
+  margin-bottom: 0.5rem;
+}
+
+.rangeInput::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  cursor: pointer;
+}
+
+.rangeLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--color-muted-foreground);
+}
+
+.styleCard {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.styleTitle {
+  font-weight: 500;
+  color: var(--color-foreground);
+  margin: 0 0 0.25rem 0;
+  font-size: 1rem;
+}
+.styleDesc {
+  color: var(--color-muted-foreground);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.inputGroup {
+  margin-bottom: 1.5rem;
+}
+
+.inputLabel {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+  margin-bottom: 0.5rem;
+}
+
+.dateInput {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: transparent;
+  border: 1px solid var(--color-input);
+  border-radius: var(--app-radius-md);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), sans-serif;
+  outline: none;
+  transition: border-color var(--app-duration-base);
+}
+.dateInput:focus {
+  border-color: var(--color-primary);
+}
+
+.durationGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.durationBtn {
+  padding: 0.875rem;
+  border-radius: var(--app-radius-md);
+  /* Unfilled button â€” the border is its only outline. */
+  border: 1px solid var(--color-input);
+  background: transparent;
+  color: var(--color-foreground);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all var(--app-duration-slow) var(--app-ease-spring);
+}
+.durationBtn:hover {
+  background: hsl(var(--foreground) / 0.05);
+  transform: translateY(-2px);
+}
+.durationBtnSelected {
+  border-color: var(--color-primary);
+  background: rgba(6, 182, 212, 0.05);
+  color: var(--color-primary);
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.reviewRow:last-child {
+  border-bottom: none;
+}
+
+.reviewLabel {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+}
+.reviewValue {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-foreground);
+  max-width: 60%;
+  text-align: right;
+}
+
+.errorBox {
+  padding: 1rem;
+  background: rgba(255, 50, 50, 0.1);
+  border: 1px solid rgba(255, 50, 50, 0.2);
+  border-radius: var(--app-radius-md);
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+.navBar {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  padding: 0;
+  max-width: 990px;
+}
+@media (min-width: 1060px) {
+  .container {
+    display: grid;
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .container > :first-child {
+    grid-column: 1/-1;
+  }
+  .stepIndicator {
+    background: hsl(var(--primary) / 0.055);
+    border-radius: 20px;
+    padding: 1.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+  }
+  .stepNode {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .stepNode .stepLabel {
+    margin: 0;
+    font-size: 0.86rem;
+  }
+  .stepLine {
+    width: 2px;
+    flex: none;
+    height: 35px;
+    margin: 4px 0 4px 17px;
+  }
+  .card,
+  .navBar,
+  .errorBox {
+    grid-column: 2;
+    margin: 0;
+  }
+  .card {
+    border-radius: 20px;
+  }
+}
+@media (max-width: 600px) {
+  .card {
+    padding: 1rem;
+  }
+  .stepIndicator {
+    margin-bottom: 1rem;
+  }
+}
